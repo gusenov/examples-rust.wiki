@@ -7,6 +7,11 @@ cargo new --vcs=git
 
 cargo init
 
+cargo update
+
+# build documentation provided by all your dependencies locally and open it in your browser
+cargo doc --open
+
 cargo check
 
 cargo build
