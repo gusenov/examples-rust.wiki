@@ -18,6 +18,7 @@ cargo build
 cargo build --release
 
 cargo run
+cargo run --release
 ```
 
 🔗
