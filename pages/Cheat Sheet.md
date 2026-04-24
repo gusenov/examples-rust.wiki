@@ -57,6 +57,51 @@ let spaces = spaces.len();  // number type
 const THREE_HOURS_IN_SECONDS: u32 = 60 * 60 * 3;
 ```
 
+# Ссылки
+
+Изменяемые ссылки:
+
+```rust
+fn main() {
+    let mut s = String::from("hello");
+    change(&mut s);
+}
+
+fn change(some_string: &mut String) {
+    some_string.push_str(", world");
+}
+```
+
+At any given time, you can have either one mutable reference or any number of immutable references. [🔗](https://doc.rust-lang.org/stable/book/ch04-02-references-and-borrowing.html#the-rules-of-references)
+
+```rust
+let mut s = String::from("hello");
+
+{
+    let r1 = &mut s;
+} // r1 goes out of scope here, so we can make a new reference with no problems.
+
+let r2 = &mut s;
+```
+
+Whew! We also cannot have a mutable reference while we have an immutable one to the same value.
+Users of an immutable reference don’t expect the value to suddenly change out from under them! 
+However, multiple immutable references are allowed because no one who is just reading the data has the ability to affect anyone else’s reading of the data.
+Note that a reference’s scope starts from where it is introduced and continues through the last time that reference is used.
+[🔗](https://doc.rust-lang.org/stable/book/ch04-02-references-and-borrowing.html#mutable-references)
+
+```rust
+let mut s = String::from("hello");
+
+let r1 = &s; // no problem
+let r2 = &s; // no problem
+println!("{r1} and {r2}");
+// Variables r1 and r2 will not be used after this point.
+
+let r3 = &mut s; // no problem
+println!("{r3}");
+```
+
 # Типы данных
 
 ## Скалярные типы
@@ -133,6 +178,26 @@ let x: (i32, f64, u8) = (500, 6.4, 1);
 let five_hundred = x.0;
 let six_point_four = x.1;
 let one = x.2;
+```
+
+The tuple without any values has a special name, *unit*. 
+This value and its corresponding type are both written `()` and represent an empty value or an empty return type. 
+Expressions implicitly return the unit value if they don’t return any other value.
+
+Tuple как параметр функции:
+
+```rust
+fn main() {
+    let rect1 = (30, 50);
+    println!(
+        "The area of the rectangle is {} square pixels.",
+        area(rect1)
+    );
+}
+
+fn area(dimensions: (u32, u32)) -> u32 {
+    dimensions.0 * dimensions.1
+}
 ```
 
 Массивы:
@@ -408,6 +473,68 @@ fn plus_one(x: i32) -> i32 {
 }
 ```
 
+# Методы
+
+```rust
+#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+impl Rectangle {
+    fn width(&self) -> bool {
+        self.width > 0
+    }
+
+    fn area(&self) -> u32 {
+        self.width * self.height
+    }
+
+    fn can_hold(&self, other: &Rectangle) -> bool {
+        self.width > other.width && self.height > other.height
+    }
+}
+
+impl Rectangle {
+    fn square(size: u32) -> Self {
+        Self {
+            width: size,
+            height: size,
+        }
+    }
+}
+
+fn main() {
+    let rect1 = Rectangle {
+        width: 30,
+        height: 50,
+    };
+
+    if rect1.width() {
+        println!("The rectangle has a nonzero width; it is {}", rect1.width);
+    }
+
+    println!(
+        "The area of the rectangle is {} square pixels.",
+        rect1.area()
+    );
+
+    let rect2 = Rectangle {
+        width: 10,
+        height: 40,
+    };
+    let rect3 = Rectangle {
+        width: 60,
+        height: 45,
+    };
+    println!("Can rect1 hold rect2? {}", rect1.can_hold(&rect2));
+    println!("Can rect1 hold rect3? {}", rect1.can_hold(&rect3));
+
+    let sq = Rectangle::square(3);
+}
+```
+
 # Диапазоны
 
 Диапазон (включает в себя нижнюю и верхнюю границы):
@@ -437,4 +564,299 @@ fn main() {
 ```rust
 // I'm feeling lucky today
 let lucky_number = 7;
+```
+
+# Строки
+
+Создание hardcoded строки из литерала:
+
+```rust
+let s = "hello";
+```
+
+The type of `s` here is `&str`: It’s a slice pointing to that specific point of the binary. 
+This is also why string literals are immutable; `&str` is an immutable reference.
+
+Создание строки в heap из литерала:
+
+```rust
+let s = String::from("hello");
+```
+
+Добавление к строке:
+
+```rust
+let mut s = String::from("hello");
+s.push_str(", world!"); // push_str() appends a literal to a String
+println!("{s}"); // this will print `hello, world!`
+```
+
+Клонирование строк:
+
+```rust
+let s1 = String::from("hello");
+let s2 = s1.clone();
+println!("s1 = {s1}, s2 = {s2}");
+```
+
+Длина строки:
+
+```rust
+fn main() {
+    let s1 = String::from("hello");
+    let (s2, len) = calculate_length(s1);
+    println!("The length of '{s2}' is {len}.");
+}
+
+fn calculate_length(s: String) -> (String, usize) {
+    let length = s.len(); // len() returns the length of a String
+    (s, length)
+}
+```
+
+```rust
+fn main() {
+    let s1 = String::from("hello");
+    let len = calculate_length(&s1);
+    println!("The length of '{s1}' is {len}.");
+}
+
+fn calculate_length(s: &String) -> usize {
+    s.len()
+}
+```
+
+Обход символов строки:
+
+```rust
+fn first_word(s: &String) -> usize {
+    let bytes = s.as_bytes();
+
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return i;
+        }
+    }
+
+    s.len()
+}
+```
+
+# String Slices
+
+We create slices using a range within square brackets by specifying `[starting_index..ending_index]`, where `starting_index` is the first position in the slice and `ending_index` is one more than the last position in the slice. Internally, the slice data structure stores the starting position and the length of the slice, which corresponds to `ending_index` minus `starting_index`.
+
+```rust
+let s = String::from("hello world");
+let hello = &s[0..5];
+let world = &s[6..11];
+```
+
+With Rust’s .. range syntax, if you want to start at index 0, you can drop the value before the two periods. In other words, these are equal:
+
+```rust
+let s = String::from("hello");
+let slice = &s[0..2];
+let slice = &s[..2];
+```
+
+By the same token, if your slice includes the last byte of the String, you can drop the trailing number. That means these are equal:
+
+```rust
+let s = String::from("hello");
+let len = s.len();
+let slice = &s[3..len];
+let slice = &s[3..];
+```
+
+You can also drop both values to take a slice of the entire string. So, these are equal:
+
+```rust
+let s = String::from("hello");
+let len = s.len();
+let slice = &s[0..len];
+let slice = &s[..];
+```
+
+Возврат String Slices:
+
+```rust
+fn first_word(s: &String) -> &str {
+    let bytes = s.as_bytes();
+
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &s[0..i];
+        }
+    }
+
+    &s[..]
+}
+```
+
+String Slices как параметры:
+
+```rust
+fn first_word(s: &str) -> &str {
+```
+
+# Other Slices
+
+This slice has the type `&[i32]`. 
+It works the same way as string slices do, by storing a reference to the first element and a length.
+
+```rust
+let a = [1, 2, 3, 4, 5];
+let slice = &a[1..3];
+assert_eq!(slice, &[2, 3]);
+```
+
+# Структуры
+
+struct definition:
+
+```rust
+struct User {
+    active: bool,
+    username: String,
+    email: String,
+    sign_in_count: u64,
+}
+```
+
+Instance:
+
+```rust
+let user1 = User {
+    active: true,
+    username: String::from("someusername123"),
+    email: String::from("someone@example.com"),
+    sign_in_count: 1,
+};
+```
+
+Доступ к значению и изменение:
+
+```rust
+user1.email = String::from("anotheremail@example.com");
+```
+
+Using the Field Init Shorthand:
+
+```rust
+fn build_user(email: String, username: String) -> User {
+    User {
+        active: true,
+        username,
+        email,
+        sign_in_count: 1,
+    }
+}
+```
+
+Creating Instances with Struct Update Syntax:
+
+```rust
+let user2 = User {
+    email: String::from("another@example.com"),
+    ..user1
+};
+```
+
+Creating Different Types with Tuple Structs:
+
+```rust
+struct Color(i32, i32, i32);
+struct Point(i32, i32, i32);
+
+fn main() {
+    let black = Color(0, 0, 0);
+    let origin = Point(0, 0, 0);
+}
+```
+
+destructure the values:
+
+```rust
+let Point(x, y, z) = origin;
+```
+
+Defining Unit-Like Structs:
+
+```rust
+struct AlwaysEqual;
+
+fn main() {
+    let subject = AlwaysEqual;
+}
+```
+
+struct как параметр функции:
+
+```rust
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+fn main() {
+    let rect1 = Rectangle {
+        width: 30,
+        height: 50,
+    };
+
+    println!(
+        "The area of the rectangle is {} square pixels.",
+        area(&rect1)
+    );
+}
+
+fn area(rectangle: &Rectangle) -> u32 {
+    rectangle.width * rectangle.height
+}
+```
+
+Отладочный вывод структуры с помощью println:
+
+```rust
+#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+fn main() {
+    let rect1 = Rectangle {
+        width: 30,
+        height: 50,
+    };
+    println!("rect1 is {rect1:?}");
+}
+```
+
+It’s not the prettiest output, but it shows the values of all the fields for this instance, which would definitely help during debugging. 
+When we have larger structs, it’s useful to have output that’s a bit easier to read; in those cases, we can use `{:#?}` instead of `{:?}` in the println! string. 
+
+Отладочный вывод структуры с помощью dbg! macro:
+
+Another way to print out a value using the `Debug` format is to use the [dbg! macro](https://doc.rust-lang.org/stable/std/macro.dbg.html), which takes ownership of an expression (as opposed to `println!`, which takes a reference), prints the file and line number of where that `dbg!` macro call occurs in your code along with the resultant value of that expression, and returns ownership of the value.
+
+Note: Calling the `dbg!` macro prints to the standard error console stream (`stderr`), as opposed to `println!`, which prints to the standard output console stream (`stdout`)
+
+```rust
+#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+fn main() {
+    let scale = 2;
+    let rect1 = Rectangle {
+        width: dbg!(30 * scale),
+        height: 50,
+    };
+
+    dbg!(&rect1);
+}
 ```
