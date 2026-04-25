@@ -375,7 +375,115 @@ for number in (1..4).rev() {
 println!("LIFTOFF!!!");
 ```
 
-# Сравнение
+## Сравнение
+
+```rust
+enum Coin {
+    Penny,
+    Nickel,
+    Dime,
+    Quarter,
+}
+
+fn value_in_cents(coin: Coin) -> u8 {
+    match coin {
+        Coin::Penny => 1,
+        Coin::Nickel => 5,
+        Coin::Dime => 10,
+        Coin::Quarter => 25,
+    }
+}
+```
+
+Выполнение множества строк кода в match arm:
+
+```rust
+fn value_in_cents(coin: Coin) -> u8 {
+    match coin {
+        Coin::Penny => {
+            println!("Lucky penny!");
+            1
+        }
+        Coin::Nickel => 5,
+        Coin::Dime => 10,
+        Coin::Quarter => 25,
+    }
+}
+```
+
+Binding:
+
+```rust
+#[derive(Debug)] // so we can inspect the state in a minute
+enum UsState {
+    Alabama,
+    Alaska,
+    // --snip--
+}
+
+enum Coin {
+    Penny,
+    Nickel,
+    Dime,
+    Quarter(UsState),
+}
+
+fn value_in_cents(coin: Coin) -> u8 {
+    match coin {
+        Coin::Penny => 1,
+        Coin::Nickel => 5,
+        Coin::Dime => 10,
+        Coin::Quarter(state) => {
+            println!("State quarter from {state:?}!");
+            25
+        }
+    }
+}
+```
+
+catch-all pattern:
+
+```rust
+let dice_roll = 9;
+match dice_roll {
+    3 => add_fancy_hat(),
+    7 => remove_fancy_hat(),
+    other => move_player(other),
+}
+
+fn add_fancy_hat() {}
+fn remove_fancy_hat() {}
+fn move_player(num_spaces: u8) {}
+```
+
+catch-all pattern без использования значения:
+
+```rust
+let dice_roll = 9;
+match dice_roll {
+    3 => add_fancy_hat(),
+    7 => remove_fancy_hat(),
+    _ => reroll(),
+}
+
+fn add_fancy_hat() {}
+fn remove_fancy_hat() {}
+fn reroll() {}
+```
+
+nothing через unit value:
+
+```rust
+let dice_roll = 9;
+match dice_roll {
+    3 => add_fancy_hat(),
+    7 => remove_fancy_hat(),
+    _ => (),
+}
+
+fn add_fancy_hat() {}
+fn remove_fancy_hat() {}
+```
 
 Сравнение и выход из цикла (если тип guess задан явно, а тип secret_number не задан, то у него станет тип такой же как у guess):
 
@@ -386,6 +494,99 @@ match guess.cmp(&secret_number) {
     Ordering::Equal => {
         println!("You win!");
         break;
+    }
+}
+```
+
+### `if let`
+
+you can think of if let as syntax sugar for a match that runs code when the value matches one pattern and then ignores all other values.
+
+```rust
+let config_max = Some(3u8);
+
+match config_max {
+    Some(max) => println!("The maximum is configured to be {max}"),
+    _ => (),
+}
+
+if let Some(max) = config_max {
+    println!("The maximum is configured to be {max}");
+}
+```
+
+if let and else expression:
+
+```rust
+let mut count = 0;
+
+match coin {
+    Coin::Quarter(state) => println!("State quarter from {state:?}!"),
+    _ => count += 1,
+}
+
+if let Coin::Quarter(state) = coin {
+    println!("State quarter from {state:?}!");
+} else {
+    count += 1;
+}
+```
+
+```rust
+impl UsState {
+    fn existed_in(&self, year: u16) -> bool {
+        match self {
+            UsState::Alabama => year >= 1819,
+            UsState::Alaska => year >= 1959,
+            // -- snip --
+        }
+    }
+}
+
+fn describe_state_quarter(coin: Coin) -> Option<String> {
+    if let Coin::Quarter(state) = coin {
+        if state.existed_in(1900) {
+            Some(format!("{state:?} is pretty old, for America!"))
+        } else {
+            Some(format!("{state:?} is relatively new."))
+        }
+    } else {
+        None
+    }
+}
+```
+
+```rust
+fn describe_state_quarter(coin: Coin) -> Option<String> {
+    let state = if let Coin::Quarter(state) = coin {
+        state
+    } else {
+        return None;
+    };
+
+    if state.existed_in(1900) {
+        Some(format!("{state:?} is pretty old, for America!"))
+    } else {
+        Some(format!("{state:?} is relatively new."))
+    }
+}
+```
+
+`let...else`:
+
+If the pattern matches, it will bind the value from the pattern in the outer scope. 
+If the pattern does not match, the program will flow into the else arm, which must return from the function.
+
+```rust
+fn describe_state_quarter(coin: Coin) -> Option<String> {
+    let Coin::Quarter(state) = coin else {
+        return None;
+    };
+
+    if state.existed_in(1900) {
+        Some(format!("{state:?} is pretty old, for America!"))
+    } else {
+        Some(format!("{state:?} is relatively new."))
     }
 }
 ```
@@ -977,4 +1178,221 @@ let some_char = Some('e');
 let absent_number: Option<i32> = None;
 let x: i8 = 5;
 let y: Option<i8> = Some(5);
+```
+
+The Option<T> match Pattern:
+
+```rust
+fn plus_one(x: Option<i32>) -> Option<i32> {
+    match x {
+        None => None,
+        Some(i) => Some(i + 1),
+    }
+}
+
+let five = Some(5);
+let six = plus_one(five);
+let none = plus_one(None);
+```
+
+# Модульная система
+
+## binary crate named `backyard`
+
+```
+backyard
+├── Cargo.lock
+├── Cargo.toml
+└── src
+    ├── garden
+    │   └── vegetables.rs
+    ├── garden.rs
+    └── main.rs
+```
+
+crate root file *src/main.rs*
+
+```rust
+use crate::garden::vegetables::Asparagus;
+
+pub mod garden;
+
+fn main() {
+    let plant = Asparagus {};
+    println!("I'm growing {plant:?}!");
+}
+```
+
+*src/garden.rs*
+
+```rust
+pub mod vegetables;
+```
+
+*src/garden/vegetables.rs*
+
+```rust
+#[derive(Debug)]
+pub struct Asparagus {}
+```
+
+## library named `restaurant`
+
+*src/lib.rs*
+
+```rust
+mod front_of_house;
+
+// external code would have to call the add_to_waitlist function by using the path restaurant::front_of_house::hosting::add_to_waitlist(), 
+// which also would have required the front_of_house module to be marked as pub
+//use crate::front_of_house::hosting;
+//use crate::front_of_house::hosting::add_to_waitlist;  // unidiomatic
+
+// external code can use the path restaurant::hosting::add_to_waitlist()
+pub use crate::front_of_house::hosting;
+
+mod customer {
+    pub fn eat_at_restaurant() {
+    }
+}
+
+pub fn eat_at_restaurant() {
+    // Absolute path
+    crate::front_of_house::hosting::add_to_waitlist();
+
+    // Relative path
+    front_of_house::hosting::add_to_waitlist();
+
+
+    // Order a breakfast in the summer with Rye toast.
+    let mut meal = back_of_house::Breakfast::summer("Rye");
+    // Change our mind about what bread we'd like.
+    meal.toast = String::from("Wheat");
+    println!("I'd like {} toast please", meal.toast);
+
+    // The next line won't compile if we uncomment it; we're not allowed
+    // to see or modify the seasonal fruit that comes with the meal.
+    // meal.seasonal_fruit = String::from("blueberries");
+
+
+    let order1 = back_of_house::Appetizer::Soup;
+    let order2 = back_of_house::Appetizer::Salad;
+
+
+    hosting::add_to_waitlist();
+}
+
+fn deliver_order() {}
+
+mod back_of_house {
+    fn fix_incorrect_order() {
+        cook_order();
+        super::deliver_order();
+    }
+
+    fn cook_order() {}
+
+    pub struct Breakfast {
+        pub toast: String,
+        seasonal_fruit: String,
+    }
+
+    impl Breakfast {
+        pub fn summer(toast: &str) -> Breakfast {
+            Breakfast {
+                toast: String::from(toast),
+                seasonal_fruit: String::from("peaches"),
+            }
+        }
+    }
+
+    pub enum Appetizer {
+        Soup,
+        Salad,
+    }
+}
+```
+
+*src/front_of_house.rs*
+
+```rust
+pub mod hosting;
+
+mod serving {
+    fn take_order() {}
+
+    fn serve_order() {}
+
+    fn take_payment() {}
+}
+```
+
+*src/front_of_house/hosting.rs*
+
+```rust
+pub fn add_to_waitlist() {}
+
+fn seat_at_table() {}
+```
+
+## `use`
+
+when bringing in structs, enums, and other items with `use`, it’s idiomatic to specify the full path
+
+```rust
+use std::collections::HashMap;  // idiomatic
+```
+
+exception to this idiom is if we’re bringing two items with the same name into scope
+
+```rust
+use std::fmt;
+use std::io;
+fn function1() -> fmt::Result {
+    // --snip--
+}
+fn function2() -> io::Result<()> {
+    // --snip--
+}
+```
+
+another solution to the problem of bringing two types of the same name into the same scope
+
+```rust
+use std::fmt::Result;
+use std::io::Result as IoResult;
+fn function1() -> Result {
+    // --snip--
+}
+fn function2() -> IoResult<()> {
+    // --snip--
+}
+```
+
+use nested paths to bring the same items into scope in one line
+
+```rust
+use std::cmp::Ordering;
+use std::io;
+```
+
+```rust
+use std::{cmp::Ordering, io};
+```
+
+use a nested path at any level in a path, which is useful when combining two use statements that share a subpath
+
+```rust
+use std::io;
+use std::io::Write;
+```
+
+```rust
+use std::io::{self, Write};
+```
+
+to bring *all* public items defined in a path into scope, we can specify that path followed by the `*` glob operator:
+
+```rust
+use std::collections::*;
 ```

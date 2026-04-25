@@ -2,7 +2,10 @@
 cargo --version
 
 cargo new --help
+
 cargo new hello_cargo
+cargo new restaurant --lib
+
 cargo new --vcs=git
 
 cargo init
