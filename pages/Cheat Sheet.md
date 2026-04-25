@@ -1,17 +1,3 @@
-# Области видимости
-
-Занести библиотеку в области видимости:
-
-```
-use std::io;
-```
-
-Явно занести тип в области видимости:
-
-```rust
-use std::cmp::Ordering;
-```
-
 # Переменные
 
 Неизменяемая переменная:
@@ -767,140 +753,6 @@ fn main() {
 let lucky_number = 7;
 ```
 
-# Строки
-
-Создание hardcoded строки из литерала:
-
-```rust
-let s = "hello";
-```
-
-The type of `s` here is `&str`: It’s a slice pointing to that specific point of the binary. 
-This is also why string literals are immutable; `&str` is an immutable reference.
-
-Создание строки в heap из литерала:
-
-```rust
-let s = String::from("hello");
-```
-
-Добавление к строке:
-
-```rust
-let mut s = String::from("hello");
-s.push_str(", world!"); // push_str() appends a literal to a String
-println!("{s}"); // this will print `hello, world!`
-```
-
-Клонирование строк:
-
-```rust
-let s1 = String::from("hello");
-let s2 = s1.clone();
-println!("s1 = {s1}, s2 = {s2}");
-```
-
-Длина строки:
-
-```rust
-fn main() {
-    let s1 = String::from("hello");
-    let (s2, len) = calculate_length(s1);
-    println!("The length of '{s2}' is {len}.");
-}
-
-fn calculate_length(s: String) -> (String, usize) {
-    let length = s.len(); // len() returns the length of a String
-    (s, length)
-}
-```
-
-```rust
-fn main() {
-    let s1 = String::from("hello");
-    let len = calculate_length(&s1);
-    println!("The length of '{s1}' is {len}.");
-}
-
-fn calculate_length(s: &String) -> usize {
-    s.len()
-}
-```
-
-Обход символов строки:
-
-```rust
-fn first_word(s: &String) -> usize {
-    let bytes = s.as_bytes();
-
-    for (i, &item) in bytes.iter().enumerate() {
-        if item == b' ' {
-            return i;
-        }
-    }
-
-    s.len()
-}
-```
-
-# String Slices
-
-We create slices using a range within square brackets by specifying `[starting_index..ending_index]`, where `starting_index` is the first position in the slice and `ending_index` is one more than the last position in the slice. Internally, the slice data structure stores the starting position and the length of the slice, which corresponds to `ending_index` minus `starting_index`.
-
-```rust
-let s = String::from("hello world");
-let hello = &s[0..5];
-let world = &s[6..11];
-```
-
-With Rust’s .. range syntax, if you want to start at index 0, you can drop the value before the two periods. In other words, these are equal:
-
-```rust
-let s = String::from("hello");
-let slice = &s[0..2];
-let slice = &s[..2];
-```
-
-By the same token, if your slice includes the last byte of the String, you can drop the trailing number. That means these are equal:
-
-```rust
-let s = String::from("hello");
-let len = s.len();
-let slice = &s[3..len];
-let slice = &s[3..];
-```
-
-You can also drop both values to take a slice of the entire string. So, these are equal:
-
-```rust
-let s = String::from("hello");
-let len = s.len();
-let slice = &s[0..len];
-let slice = &s[..];
-```
-
-Возврат String Slices:
-
-```rust
-fn first_word(s: &String) -> &str {
-    let bytes = s.as_bytes();
-
-    for (i, &item) in bytes.iter().enumerate() {
-        if item == b' ' {
-            return &s[0..i];
-        }
-    }
-
-    &s[..]
-}
-```
-
-String Slices как параметры:
-
-```rust
-fn first_word(s: &str) -> &str {
-```
-
 # Other Slices
 
 This slice has the type `&[i32]`. 
@@ -1337,6 +1189,18 @@ fn seat_at_table() {}
 
 ## `use`
 
+Занести библиотеку в области видимости:
+
+```
+use std::io;
+```
+
+Явно занести тип в области видимости:
+
+```rust
+use std::cmp::Ordering;
+```
+
 when bringing in structs, enums, and other items with `use`, it’s idiomatic to specify the full path
 
 ```rust
@@ -1395,4 +1259,392 @@ to bring *all* public items defined in a path into scope, we can specify that pa
 
 ```rust
 use std::collections::*;
+```
+
+# Collections (data structures)
+
+## Vector
+
+Creating a new, empty vector to hold values of type `i32`
+
+```rust
+let v: Vec<i32> = Vec::new();
+```
+
+Creating a new vector containing values
+
+```rust
+let v = vec![1, 2, 3];
+```
+
+Using the push method to add values to a vector
+
+```rust
+let mut v = Vec::new();
+v.push(5);
+v.push(6);
+v.push(7);
+v.push(8);
+```
+
+Using indexing syntax and using the get method to access an item in a vector
+
+```rust
+let v = vec![1, 2, 3, 4, 5];
+
+let third: &i32 = &v[2];
+println!("The third element is {third}");
+
+let third: Option<&i32> = v.get(2);
+match third {
+    Some(third) => println!("The third element is {third}"),
+    None => println!("There is no third element."),
+}
+```
+
+Printing each element in a vector by iterating over the elements using a for loop
+
+```rust
+let v = vec![100, 32, 57];
+for i in &v {
+    println!("{i}");
+}
+```
+
+Iterating over mutable references to elements in a vector
+
+```rust
+    let mut v = vec![100, 32, 57];
+    for i in &mut v {
+        *i += 50;
+    }
+```
+
+Defining an enum to store values of different types in one vector
+
+```rust
+enum SpreadsheetCell {
+    Int(i32),
+    Float(f64),
+    Text(String),
+}
+
+let row = vec![
+    SpreadsheetCell::Int(3),
+    SpreadsheetCell::Text(String::from("blue")),
+    SpreadsheetCell::Float(10.12),
+];
+```
+
+Showing where the vector and its elements are dropped
+
+```rust
+{
+    let v = vec![1, 2, 3, 4];
+
+    // do stuff with v
+} // <- v goes out of scope and is freed here
+```
+
+## String
+
+Creating a new, empty `String`
+
+```rust
+let mut s = String::new();
+```
+
+Создание hardcoded строки из литерала:
+
+```rust
+let s = "hello";
+```
+
+The type of `s` here is `&str`: It’s a slice pointing to that specific point of the binary. 
+This is also why string literals are immutable; `&str` is an immutable reference.
+
+Using the `to_string` method to create a `String` from a string literal
+
+```rust
+let data = "initial contents";
+let s = data.to_string();
+// The method also works on a literal directly:
+let s = "initial contents".to_string();
+```
+
+Создание строки в heap из литерала:
+
+```rust
+let s = String::from("hello");
+```
+
+Storing greetings in different languages in strings
+
+```rust
+let hello = String::from("السلام عليكم");
+let hello = String::from("Dobrý den");
+let hello = String::from("Hello");
+let hello = String::from("שלום");
+let hello = String::from("नमस्ते");
+let hello = String::from("こんにちは");
+let hello = String::from("안녕하세요");
+let hello = String::from("你好");
+let hello = String::from("Olá");
+let hello = String::from("Здравствуйте");
+let hello = String::from("Hola");
+```
+
+Добавление к строке:
+
+```rust
+let mut s = String::from("hello");
+s.push_str(", world!"); // push_str() appends a literal to a String
+println!("{s}"); // this will print `hello, world!`
+```
+
+Using a string slice after appending its contents to a `String`
+
+```rust
+let mut s1 = String::from("foo");
+let s2 = "bar";
+s1.push_str(s2);
+println!("s2 is {s2}");
+```
+
+Adding one character to a String value using push
+
+```rust
+let mut s = String::from("lo");
+s.push('l');
+```
+
+Using the `+` operator to combine two `String` values into a new `String` value
+
+```rust
+let s1 = String::from("Hello, ");
+let s2 = String::from("world!");
+let s3 = s1 + &s2; // note s1 has been moved here and can no longer be used
+```
+
+concatenate multiple strings
+
+```rust
+let s1 = String::from("tic");
+let s2 = String::from("tac");
+let s3 = String::from("toe");
+
+let s = s1 + "-" + &s2 + "-" + &s3;
+```
+
+```rust
+let s1 = String::from("tic");
+let s2 = String::from("tac");
+let s3 = String::from("toe");
+
+let s = format!("{s1}-{s2}-{s3}");
+```
+
+Slicing Strings
+
+```rust
+let hello = "Здравствуйте";
+let s = &hello[0..4];
+```
+
+Клонирование строк:
+
+```rust
+let s1 = String::from("hello");
+let s2 = s1.clone();
+println!("s1 = {s1}, s2 = {s2}");
+```
+
+Длина строки:
+
+```rust
+fn main() {
+    let s1 = String::from("hello");
+    let (s2, len) = calculate_length(s1);
+    println!("The length of '{s2}' is {len}.");
+}
+
+fn calculate_length(s: String) -> (String, usize) {
+    let length = s.len(); // len() returns the length of a String
+    (s, length)
+}
+```
+
+```rust
+fn main() {
+    let s1 = String::from("hello");
+    let len = calculate_length(&s1);
+    println!("The length of '{s1}' is {len}.");
+}
+
+fn calculate_length(s: &String) -> usize {
+    s.len()
+}
+```
+
+Iterating Over Strings
+
+```rust
+for c in "Зд".chars() {
+    println!("{c}");
+}
+```
+
+```rust
+for b in "Зд".bytes() {
+    println!("{b}");
+}
+```
+
+Обход символов строки:
+
+```rust
+fn first_word(s: &String) -> usize {
+    let bytes = s.as_bytes();
+
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return i;
+        }
+    }
+
+    s.len()
+}
+```
+
+# String Slices
+
+We create slices using a range within square brackets by specifying `[starting_index..ending_index]`, where `starting_index` is the first position in the slice and `ending_index` is one more than the last position in the slice. Internally, the slice data structure stores the starting position and the length of the slice, which corresponds to `ending_index` minus `starting_index`.
+
+```rust
+let s = String::from("hello world");
+let hello = &s[0..5];
+let world = &s[6..11];
+```
+
+With Rust’s .. range syntax, if you want to start at index 0, you can drop the value before the two periods. In other words, these are equal:
+
+```rust
+let s = String::from("hello");
+let slice = &s[0..2];
+let slice = &s[..2];
+```
+
+By the same token, if your slice includes the last byte of the String, you can drop the trailing number. That means these are equal:
+
+```rust
+let s = String::from("hello");
+let len = s.len();
+let slice = &s[3..len];
+let slice = &s[3..];
+```
+
+You can also drop both values to take a slice of the entire string. So, these are equal:
+
+```rust
+let s = String::from("hello");
+let len = s.len();
+let slice = &s[0..len];
+let slice = &s[..];
+```
+
+Возврат String Slices:
+
+```rust
+fn first_word(s: &String) -> &str {
+    let bytes = s.as_bytes();
+
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &s[0..i];
+        }
+    }
+
+    &s[..]
+}
+```
+
+String Slices как параметры:
+
+```rust
+fn first_word(s: &str) -> &str {
+```
+
+## Hash Map
+
+Creating a new hash map and inserting some keys and values
+
+```rust
+use std::collections::HashMap;
+
+let mut scores = HashMap::new();
+
+scores.insert(String::from("Blue"), 10);
+scores.insert(String::from("Yellow"), 50);
+```
+
+Accessing the score for the Blue team stored in the hash map
+
+```rust
+let team_name = String::from("Blue");
+let score = scores.get(&team_name).copied().unwrap_or(0);
+```
+
+iterate over each key-value pair in a hash map
+
+```rust
+for (key, value) in &scores {
+    println!("{key}: {value}");
+}
+```
+
+Showing that keys and values are owned by the hash map once they’re inserted
+
+```rust
+use std::collections::HashMap;
+
+let field_name = String::from("Favorite color");
+let field_value = String::from("Blue");
+
+let mut map = HashMap::new();
+map.insert(field_name, field_value);
+// field_name and field_value are invalid at this point, try using them and
+// see what compiler error you get!
+```
+
+Replacing a value stored with a particular key
+
+```rust
+scores.insert(String::from("Blue"), 10);
+scores.insert(String::from("Blue"), 25);
+
+println!("{scores:?}");
+```
+
+Using the `entry` method to only insert if the key does not already have a value
+
+```rust
+scores.entry(String::from("Yellow")).or_insert(50);
+scores.entry(String::from("Blue")).or_insert(50);
+```
+
+Counting occurrences of words using a hash map that stores words and counts
+
+```rust
+use std::collections::HashMap;
+
+let text = "hello world wonderful world";
+
+let mut map = HashMap::new();
+
+for word in text.split_whitespace() {
+    let count = map.entry(word).or_insert(0);
+    *count += 1;
+}
+
+println!("{map:?}");
 ```
