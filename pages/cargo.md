@@ -21,6 +21,7 @@ cargo build
 cargo build --release
 
 cargo run
+RUST_BACKTRACE=1 cargo run
 cargo run --release
 ```
 
