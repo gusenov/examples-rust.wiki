@@ -24,6 +24,9 @@ cargo run
 RUST_BACKTRACE=1 cargo run
 cargo run --release
 
+# two hyphens to indicate the following arguments are for our program rather than for cargo
+cargo run -- searchstring example-filename.txt
+
 cargo test
 
 # displays the options you can use with cargo test
