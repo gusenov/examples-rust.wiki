@@ -10,6 +10,9 @@ cargo new --vcs=git
 
 cargo init
 
+# add the trpl crate as a dependency
+cargo add trpl
+
 cargo update
 
 # build documentation provided by all your dependencies locally and open it in your browser

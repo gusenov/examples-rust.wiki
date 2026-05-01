@@ -2,3 +2,4 @@
 - [Documentation](pages/Documentation.md)
 - [Tools](pages/Tools.md)
 - [Module system](pages/Module system.md)
+- [borrow checker](pages/borrow checker.md)
