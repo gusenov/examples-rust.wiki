@@ -5140,3 +5140,81 @@ Introducing a type alias, `Thunk`, to reduce repetition
     }
 ```
 
+# Custom `derive` Macros
+
+*hello_macro/src/lib.rs*
+
+```rust
+pub trait HelloMacro {
+    fn hello_macro();
+}
+```
+
+*hello_macro_derive/Cargo.toml*
+
+```toml
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = "2.0"
+quote = "1.0"
+```
+
+*hello_macro_derive/src/lib.rs*
+
+```rust
+use proc_macro::TokenStream;
+use quote::quote;
+
+#[proc_macro_derive(HelloMacro)]
+pub fn hello_macro_derive(input: TokenStream) -> TokenStream {
+    // Construct a representation of Rust code as a syntax tree
+    // that we can manipulate.
+    let ast = syn::parse(input).unwrap();
+
+    // Build the trait implementation.
+    impl_hello_macro(&ast)
+}
+
+fn impl_hello_macro(ast: &syn::DeriveInput) -> TokenStream {
+    let name = &ast.ident;
+    let generated = quote! {
+        impl HelloMacro for #name {
+            fn hello_macro() {
+                println!("Hello, Macro! My name is {}!", stringify!(#name));
+            }
+        }
+    };
+    generated.into()
+}
+```
+
+*pancakes/Cargo.toml*
+
+```toml
+[dependencies]
+hello_macro = { path = "../hello_macro" }
+hello_macro_derive = { path = "../hello_macro/hello_macro_derive" }
+```
+
+*pancakes/src/main.rs*
+
+```rust
+use hello_macro::HelloMacro;
+use hello_macro_derive::HelloMacro;
+
+#[derive(HelloMacro)]
+struct Pancakes;
+
+// How it would look if users wrote a manual implementation of the HelloMacro trait
+//impl HelloMacro for Pancakes {
+//    fn hello_macro() {
+//        println!("Hello, Macro! My name is Pancakes!");
+//    }
+//}
+
+fn main() {
+    Pancakes::hello_macro();
+}
+```
