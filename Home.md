@@ -3,3 +3,4 @@
 - [Tools](pages/Tools.md)
 - [Module system](pages/Module system.md)
 - [borrow checker](pages/borrow checker.md)
+- [Patterns](pages/Patterns.md)

@@ -1,9 +1,22 @@
 # Переменные
 
+```rust
+let PATTERN = EXPRESSION;
+```
+
 Неизменяемая переменная:
 
 ```rust
 let apples = 5; // immutable
+```
+
+Starting a variable name with an underscore to avoid getting unused variable warnings
+
+```rust
+fn main() {
+    let _x = 5;
+    let y = 10;
+}
 ```
 
 Изменяемая переменная:
@@ -312,6 +325,14 @@ Unicode scalar values range from `U+0000` to `U+D7FF` and `U+E000` to `U+10FFFF`
 
 Tuple:
 
+Using a pattern to destructure a tuple and create three variables at once
+
+```rust
+let (x, y, z) = (1, 2, 3);
+```
+
+---
+
 ```rust
 let tup: (i32, f64, u8) = (500, 6.4, 1);
 ```
@@ -347,6 +368,61 @@ fn area(dimensions: (u32, u32)) -> u32 {
     dimensions.0 * dimensions.1
 }
 ```
+
+---
+
+A function with parameters that destructure a tuple
+
+```rust
+fn print_coordinates(&(x, y): &(i32, i32)) {
+    println!("Current location: ({x}, {y})");
+}
+
+fn main() {
+    let point = (3, 5);
+    print_coordinates(&point);
+}
+```
+
+---
+
+The following example shows a complicated destructure where we nest structs and tuples inside a tuple and destructure all the primitive values out:
+
+```rust
+    let ((feet, inches), Point { x, y }) = ((3, 10), Point { x: 3, y: -10 });
+```
+
+---
+
+Ignoring multiple parts of a tuple
+
+```rust
+    let numbers = (2, 4, 8, 16, 32);
+
+    match numbers {
+        (first, _, third, _, fifth) => {
+            println!("Some numbers: {first}, {third}, {fifth}");
+        }
+    }
+```
+
+---
+
+Matching only the first and last values in a tuple and ignoring all other values
+
+```rust
+fn main() {
+    let numbers = (2, 4, 8, 16, 32);
+
+    match numbers {
+        (first, .., last) => {
+            println!("Some numbers: {first}, {last}");
+        }
+    }
+}
+```
+
+---
 
 Массивы:
 
@@ -523,7 +599,186 @@ for number in (1..4).rev() {
 println!("LIFTOFF!!!");
 ```
 
+---
+
+Using a pattern in a `for` loop to destructure a tuple
+
+```rust
+    let v = vec!['a', 'b', 'c'];
+
+    for (index, value) in v.iter().enumerate() {
+        println!("{value} is at index {index}");
+    }
+```
+
+in `for x in y`, the `x` is the pattern.
+
+---
+
+Using a `while let` loop to print values for as long as `rx.recv()` returns `Ok`
+
+```rust
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        for val in [1, 2, 3] {
+            tx.send(val).unwrap();
+        }
+    });
+
+    while let Ok(value) = rx.recv() {
+        println!("{value}");
+    }
+```
+
 ## Сравнение
+
+```rust
+match VALUE {
+    PATTERN => EXPRESSION,
+    PATTERN => EXPRESSION,
+    PATTERN => EXPRESSION,
+}
+```
+
+---
+
+you can match patterns against literals directly
+
+```rust
+    let x = 1;
+
+    match x {
+        1 => println!("one"),
+        2 => println!("two"),
+        3 => println!("three"),
+        _ => println!("anything"),
+    }
+```
+
+---
+
+A `match` expression with an arm that introduces a new variable which shadows an existing variable `y`
+
+```rust
+    let x = Some(5);
+    let y = 10;
+
+    match x {
+        Some(50) => println!("Got 50"),
+        Some(y) => println!("Matched, y = {y}"),
+        _ => println!("Default case, x = {x:?}"),
+    }
+
+    println!("at the end: x = {x:?}, y = {y}");
+```
+
+---
+
+Using a match guard to test for equality with an outer variable
+
+```rust
+fn main() {
+    let x = Some(5);
+    let y = 10;
+
+    match x {
+        Some(50) => println!("Got 50"),
+        Some(n) if n == y => println!("Matched, n = {n}"),
+        _ => println!("Default case, x = {x:?}"),
+    }
+
+    println!("at the end: x = {x:?}, y = {y}");
+}
+```
+
+---
+
+Matching Multiple Patterns
+
+```rust
+    let x = 1;
+
+    match x {
+        1 | 2 => println!("one or two"),
+        3 => println!("three"),
+        _ => println!("anything"),
+    }
+```
+
+---
+
+Matching Ranges of Values with `..=`
+
+```rust
+    let x = 5;
+
+    match x {
+        1..=5 => println!("one through five"),
+        _ => println!("something else"),
+    }
+```
+
+```rust
+    let x = 'c';
+
+    match x {
+        'a'..='j' => println!("early ASCII letter"),
+        'k'..='z' => println!("late ASCII letter"),
+        _ => println!("something else"),
+    }
+```
+
+---
+
+Adding a match guard to a pattern
+
+```rust
+    let num = Some(4);
+
+    match num {
+        Some(x) if x % 2 == 0 => println!("The number {x} is even"),
+        Some(x) => println!("The number {x} is odd"),
+        None => (),
+    }
+```
+
+---
+
+Combining multiple patterns with a match guard
+
+```rust
+    let x = 4;
+    let y = false;
+
+    match x {
+        4 | 5 | 6 if y => println!("yes"),
+        _ => println!("no"),
+    }
+```
+
+---
+
+Using `@` to bind to a value in a pattern while also testing it
+
+```rust
+    enum Message {
+        Hello { id: i32 },
+    }
+
+    let msg = Message::Hello { id: 5 };
+
+    match msg {
+        Message::Hello { id: id @ 3..=7 } => {
+            println!("Found an id in range: {id}")
+        }
+        Message::Hello { id: 10..=12 } => {
+            println!("Found an id in another range")
+        }
+        Message::Hello { id } => println!("Found some other id: {id}"),
+    }
+```
+
+---
 
 ```rust
 enum Coin {
@@ -720,6 +975,48 @@ fn describe_state_quarter(coin: Coin) -> Option<String> {
 }
 ```
 
+---
+
+Mixing `if let`, `else if`, `else if let`, and `else`
+
+```rust
+fn main() {
+    let favorite_color: Option<&str> = None;
+    let is_tuesday = false;
+    let age: Result<u8, _> = "34".parse();
+
+    if let Some(color) = favorite_color {
+        println!("Using your favorite color, {color}, as the background");
+    } else if is_tuesday {
+        println!("Tuesday is green day!");
+    } else if let Ok(age) = age {
+        if age > 30 {
+            println!("Using purple as the background color");
+        } else {
+            println!("Using orange as the background color");
+        }
+    } else {
+        println!("Using blue as the background color");
+    }
+}
+```
+
+---
+
+Using an underscore does not bind the value.
+
+```rust
+    let s = Some(String::from("Hello!"));
+
+    if let Some(_) = s {
+        println!("found a string");
+    }
+
+    println!("{s:?}");
+```
+
+---
+
 `let...else`:
 
 If the pattern matches, it will bind the value from the pattern in the outer scope. 
@@ -738,6 +1035,18 @@ fn describe_state_quarter(coin: Coin) -> Option<String> {
     }
 }
 ```
+
+---
+
+Using `let...else` and a block with refutable patterns instead of `let`
+
+```rust
+    let Some(x) = some_option_value else {
+        return;
+    };
+```
+
+---
 
 # Функции
 
@@ -771,6 +1080,35 @@ fn another_function() {
 ```
 
 Параметры:
+
+---
+
+Function parameters can also be patterns.
+The `x` part is a pattern!
+
+```rust
+fn foo(x: i32) {
+    // code goes here
+}
+```
+
+---
+
+Using `_` in a function signature
+
+This code will completely ignore the value `3` passed as the first argument
+
+```rust
+fn foo(_: i32, y: i32) {
+    println!("This code only uses the y parameter: {y}");
+}
+
+fn main() {
+    foo(3, 4);
+}
+```
+
+---
 
 ```rust
 fn main() {
@@ -1251,6 +1589,78 @@ fn main() {
 }
 ```
 
+---
+
+Destructuring a struct’s fields into separate variables
+
+```rust
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+fn main() {
+    let p = Point { x: 0, y: 7 };
+
+    let Point { x: a, y: b } = p;
+    assert_eq!(0, a);
+    assert_eq!(7, b);
+}
+```
+
+Destructuring struct fields using struct field shorthand
+
+```rust
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+fn main() {
+    let p = Point { x: 0, y: 7 };
+
+    let Point { x, y } = p;
+    assert_eq!(0, x);
+    assert_eq!(7, y);
+}
+```
+
+Destructuring and matching literal values in one pattern
+
+```rust
+fn main() {
+    let p = Point { x: 0, y: 7 };
+
+    match p {
+        Point { x, y: 0 } => println!("On the x axis at {x}"),
+        Point { x: 0, y } => println!("On the y axis at {y}"),
+        Point { x, y } => {
+            println!("On neither axis: ({x}, {y})");
+        }
+    }
+}
+```
+
+---
+
+Ignoring all fields of a `Point` except for `x` by using `..`
+
+```rust
+    struct Point {
+        x: i32,
+        y: i32,
+        z: i32,
+    }
+
+    let origin = Point { x: 0, y: 0, z: 0 };
+
+    match origin {
+        Point { x, .. } => println!("x is {x}"),
+    }
+```
+
+---
+
 # Enumerations
 
 ```rust
@@ -1352,6 +1762,70 @@ fn main() {
 }
 ```
 
+---
+
+Destructuring enum variants that hold different kinds of values
+
+```rust
+enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+    ChangeColor(i32, i32, i32),
+}
+
+fn main() {
+    let msg = Message::ChangeColor(0, 160, 255);
+
+    match msg {
+        Message::Quit => {
+            println!("The Quit variant has no data to destructure.");
+        }
+        Message::Move { x, y } => {
+            println!("Move in the x direction {x} and in the y direction {y}");
+        }
+        Message::Write(text) => {
+            println!("Text message: {text}");
+        }
+        Message::ChangeColor(r, g, b) => {
+            println!("Change color to red {r}, green {g}, and blue {b}");
+        }
+    }
+}
+```
+
+Matching on nested enums
+
+```rust
+enum Color {
+    Rgb(i32, i32, i32),
+    Hsv(i32, i32, i32),
+}
+
+enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+    ChangeColor(Color),
+}
+
+fn main() {
+    let msg = Message::ChangeColor(Color::Hsv(0, 160, 255));
+
+    match msg {
+        Message::ChangeColor(Color::Rgb(r, g, b)) => {
+            println!("Change color to red {r}, green {g}, and blue {b}");
+        }
+        Message::ChangeColor(Color::Hsv(h, s, v)) => {
+            println!("Change color to hue {h}, saturation {s}, value {v}");
+        }
+        _ => (),
+    }
+}
+```
+
+---
+
 Option Enum:
 
 ```rust
@@ -1398,6 +1872,37 @@ enum Result<T, E> {
     Ok(T),
     Err(E),
 }
+```
+
+---
+
+matches on an `Option<i32>` value in the variable `x`
+
+```rust
+match x {
+    None => None,
+    Some(i) => Some(i + 1),
+}
+```
+
+---
+
+Using an underscore within patterns that match `Some` variants when we don’t need to use the value inside the `Some`
+
+```rust
+    let mut setting_value = Some(5);
+    let new_setting_value = Some(10);
+
+    match (setting_value, new_setting_value) {
+        (Some(_), Some(_)) => {
+            println!("Can't overwrite an existing customized value");
+        }
+        _ => {
+            setting_value = new_setting_value;
+        }
+    }
+
+    println!("setting is {setting_value:?}");
 ```
 
 # Модульная система
