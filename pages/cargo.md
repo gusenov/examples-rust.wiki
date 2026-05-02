@@ -89,6 +89,9 @@ cargo something
 # Custom commands like this are also listed when you run 
 cargo --list
 
+# run Miri on a project
+cargo +nightly miri run
+cargo +nightly miri test
 ```
 
 *Cargo.toml*

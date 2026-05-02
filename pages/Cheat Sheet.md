@@ -4675,3 +4675,179 @@ fn main() {
     assert_eq!("I ate a salad for lunch today", post.content());
 }
 ```
+
+# Unsafe Rust
+
+---
+
+Creating raw pointers with the raw borrow operators
+Dereferencing raw pointers within an `unsafe` block
+
+```rust
+    let mut num = 5;
+
+    let r1 = &raw const num;
+    let r2 = &raw mut num;
+
+    unsafe {
+        println!("r1 is: {}", *r1);
+        println!("r2 is: {}", *r2);
+    }
+```
+
+`&raw const num` creates a `*const i32` immutable raw pointer, 
+and `&raw mut num` creates a `*mut i32` mutable raw pointer.
+
+---
+
+Creating a raw pointer to an arbitrary memory address
+
+```rust
+    let address = 0x012345usize;
+    let r = address as *const i32;
+```
+
+---
+
+Calling an Unsafe Function or Method
+
+```rust
+    unsafe fn dangerous() {}
+
+    unsafe {
+        dangerous();
+    }
+```
+
+---
+
+Using the safe `split_at_mut` function
+
+```rust
+    let mut v = vec![1, 2, 3, 4, 5, 6];
+
+    let r = &mut v[..];
+
+    let (a, b) = r.split_at_mut(3);
+
+    assert_eq!(a, &mut [1, 2, 3]);
+    assert_eq!(b, &mut [4, 5, 6]);
+```
+
+Using unsafe code in the implementation of the `split_at_mut` function
+
+```rust
+use std::slice;
+
+fn split_at_mut(values: &mut [i32], mid: usize) -> (&mut [i32], &mut [i32]) {
+    let len = values.len();
+    let ptr = values.as_mut_ptr();
+
+    assert!(mid <= len);
+
+    unsafe {
+        (
+            slice::from_raw_parts_mut(ptr, mid),
+            slice::from_raw_parts_mut(ptr.add(mid), len - mid),
+        )
+    }
+}
+```
+
+---
+
+Declaring and calling an extern function defined in another language
+
+```rust
+unsafe extern "C" {
+    fn abs(input: i32) -> i32;
+}
+
+fn main() {
+    unsafe {
+        println!("Absolute value of -3 according to C: {}", abs(-3));
+    }
+}
+```
+
+The "C" part defines which *application binary interface (ABI)* the external function uses: 
+The ABI defines how to call the function at the assembly level. 
+The "C" ABI is the most common and follows the C programming language’s ABI.
+
+---
+
+Explicitly marking a function as `safe` within an `unsafe extern` block and calling it safely
+
+```rust
+unsafe extern "C" {
+    safe fn abs(input: i32) -> i32;
+}
+
+fn main() {
+    println!("Absolute value of -3 according to C: {}", abs(-3));
+}
+```
+
+---
+
+make the `call_from_c` function accessible from C code, after it’s compiled to a shared library and linked from C:
+
+```rust
+#[unsafe(no_mangle)]
+pub extern "C" fn call_from_c() {
+    println!("Just called a Rust function from C!");
+}
+```
+
+---
+
+Defining and using an immutable static variable
+
+```rust
+static HELLO_WORLD: &str = "Hello, world!";
+
+fn main() {
+    println!("value is: {HELLO_WORLD}");
+}
+```
+
+---
+
+Reading from or writing to a mutable static variable is unsafe.
+
+```rust
+static mut COUNTER: u32 = 0;
+
+/// SAFETY: Calling this from more than a single thread at a time is undefined
+/// behavior, so you *must* guarantee you only call it from a single thread at
+/// a time.
+unsafe fn add_to_count(inc: u32) {
+    unsafe {
+        COUNTER += inc;
+    }
+}
+
+fn main() {
+    unsafe {
+        // SAFETY: This is only called from a single thread in `main`.
+        add_to_count(3);
+        println!("COUNTER: {}", *(&raw const COUNTER));
+    }
+}
+```
+
+---
+
+Defining and implementing an unsafe trait
+
+```rust
+unsafe trait Foo {
+    // methods go here
+}
+
+unsafe impl Foo for i32 {
+    // method implementations go here
+}
+```
+
+---
