@@ -92,6 +92,16 @@ cargo --list
 # run Miri on a project
 cargo +nightly miri run
 cargo +nightly miri test
+
+# To format any Cargo project, enter the following:
+cargo fmt
+
+# automatically fix compiler warnings that have a clear way to correct the problem that’s likely what you want.
+# You can also use the cargo fix command to transition your code between different Rust editions.
+cargo fix
+
+# The Clippy tool is a collection of lints to analyze your code so that you can catch common mistakes and improve your Rust code.
+cargo clippy
 ```
 
 *Cargo.toml*
