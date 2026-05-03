@@ -1,4 +1,14 @@
 ```
+# By default, you’ll have stable Rust installed. To install nightly, for example:
+rustup toolchain install nightly
+
+# You can see all of the toolchains (releases of Rust and associated components) you have installed
+rustup toolchain list
+
+# every time you call rustc or cargo inside of ~/projects/needs-nightly, rustup will make sure that you are using nightly Rust, rather than your default of stable Rust. 
+cd ~/projects/needs-nightly
+rustup override set nightly
+
 rustup update
 
 rustup doc --book
