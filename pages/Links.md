@@ -42,6 +42,7 @@
 - LogRocket / [#rust](https://blog.logrocket.com/tag/rust/)
 - [crates.io](https://crates.io/)
    - [chrono](https://crates.io/crates/chrono)  *Date and time library for Rust*
+   - [reqwest](https://crates.io/crates/reqwest)  *higher level HTTP client library*
    - [serde](https://crates.io/crates/serde)  *A generic serialization/deserialization framework*
    - [serde_json](https://crates.io/crates/serde_json)  *A JSON serialization file format*
 
