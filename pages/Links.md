@@ -46,6 +46,7 @@
    - [serde](https://crates.io/crates/serde)  *A generic serialization/deserialization framework*
    - [serde_json](https://crates.io/crates/serde_json)  *A JSON serialization file format*
    - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
+   - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
 
 # Best practices
 
