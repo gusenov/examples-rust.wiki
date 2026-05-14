@@ -47,6 +47,7 @@
    - [serde](https://crates.io/crates/serde)  *A generic serialization/deserialization framework*
    - [serde_json](https://crates.io/crates/serde_json)  *A JSON serialization file format*
    - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
+   - [tokio-retry](https://crates.io/crates/tokio-retry)  *Extensible, asynchronous retry behaviours for futures/tokio*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
 
 # Best practices
@@ -138,4 +139,3 @@
 
 - [Rust’s Result and Option types make elegant APIs](https://bitfieldconsulting.com/posts/rust-errors-option-result)
    - r/rust / [Rust error handling is perfect actually](https://www.reddit.com/r/rust/comments/1ffz3fn/rust_error_handling_is_perfect_actually/)
-   
