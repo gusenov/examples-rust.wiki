@@ -41,6 +41,7 @@
       - [Convince your boss to use Rust](https://www.youtube.com/playlist?list=PLZaoyhMXgBzqkaLKR8HHWZaASMvW4gRtZ)
 - LogRocket / [#rust](https://blog.logrocket.com/tag/rust/)
 - [crates.io](https://crates.io/)
+   - [backoff](https://crates.io/crates/backoff)  *Retry operations with exponential backoff policy.*
    - [chrono](https://crates.io/crates/chrono)  *Date and time library for Rust*
    - [reqwest](https://crates.io/crates/reqwest)  *higher level HTTP client library*
    - [serde](https://crates.io/crates/serde)  *A generic serialization/deserialization framework*
