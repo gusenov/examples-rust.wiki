@@ -132,3 +132,9 @@
 
 - LogRocket
    - [Building cross-platform GUI apps in Rust using egui](https://blog.logrocket.com/building-cross-platform-gui-apps-rust-using-egui/)
+
+# Error Handling
+
+- [Rust’s Result and Option types make elegant APIs](https://bitfieldconsulting.com/posts/rust-errors-option-result)
+   - r/rust / [Rust error handling is perfect actually](https://www.reddit.com/r/rust/comments/1ffz3fn/rust_error_handling_is_perfect_actually/)
+   
