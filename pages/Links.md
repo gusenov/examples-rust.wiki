@@ -41,14 +41,22 @@
       - [Convince your boss to use Rust](https://www.youtube.com/playlist?list=PLZaoyhMXgBzqkaLKR8HHWZaASMvW4gRtZ)
 - LogRocket / [#rust](https://blog.logrocket.com/tag/rust/)
 - [crates.io](https://crates.io/)
+   - [dtolnay](https://crates.io/users/dtolnay)  *[David Tolnay](https://github.com/dtolnay)*
+      - [anyhow](https://crates.io/crates/anyhow)  *Flexible concrete Error type built on std::error::Error*
+      - [quote](https://crates.io/crates/quote)  *Quasi-quoting macro quote!(...)*
+      - [serde](https://crates.io/crates/serde)  *A generic serialization/deserialization framework*
+      - [serde_json](https://crates.io/crates/serde_json)  *A JSON serialization file format*
+      - [syn](https://crates.io/crates/syn)  *Parser for Rust source code*
+      - [thiserror-impl](https://crates.io/crates/thiserror-impl)  *Implementation detail of the `thiserror` crate*
+      - [thiserror](https://crates.io/crates/thiserror)  *derive(Error)*
+      - [typetag-impl](https://crates.io/crates/typetag-impl)  *Implementation detail of the typetag crate*
+      - [typetag](https://crates.io/crates/typetag)  *Serde serializable and deserializable trait objects*
    - [backoff](https://crates.io/crates/backoff)  *Retry operations with exponential backoff policy.*
    - [chrono](https://crates.io/crates/chrono)  *Date and time library for Rust*
-   - [reqwest](https://crates.io/crates/reqwest)  *higher level HTTP client library*
-   - [serde](https://crates.io/crates/serde)  *A generic serialization/deserialization framework*
-   - [serde_json](https://crates.io/crates/serde_json)  *A JSON serialization file format*
-   - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
-   - [tokio-retry](https://crates.io/crates/tokio-retry)  *Extensible, asynchronous retry behaviours for futures/tokio*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
+   - [reqwest](https://crates.io/crates/reqwest)  *higher level HTTP client library*
+   - [tokio-retry](https://crates.io/crates/tokio-retry)  *Extensible, asynchronous retry behaviours for futures/tokio*
+   - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
 
 # Best practices
 
@@ -139,3 +147,7 @@
 
 - [Rust’s Result and Option types make elegant APIs](https://bitfieldconsulting.com/posts/rust-errors-option-result)
    - r/rust / [Rust error handling is perfect actually](https://www.reddit.com/r/rust/comments/1ffz3fn/rust_error_handling_is_perfect_actually/)
+
+# Design Patterns
+
+- [lpxxn/rust-design-pattern](https://github.com/lpxxn/rust-design-pattern)  *rust design patterns*
