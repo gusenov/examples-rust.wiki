@@ -56,6 +56,7 @@
    - [jsonschema](https://crates.io/crates/jsonschema)  *JSON schema validaton library*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
    - [reqwest](https://crates.io/crates/reqwest)  *higher level HTTP client library*
+   - [schemars](https://crates.io/crates/schemars)  *Generate JSON Schemas from Rust code*
    - [tokio-retry](https://crates.io/crates/tokio-retry)  *Extensible, asynchronous retry behaviours for futures/tokio*
    - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
 
