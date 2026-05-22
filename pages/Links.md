@@ -55,6 +55,7 @@
    - [chrono](https://crates.io/crates/chrono)  *Date and time library for Rust*
    - [env_filter](https://crates.io/crates/env_filter)  *Filter log events using environment variables*
    - [env_logger](https://crates.io/crates/env_logger)  *A logging implementation for `log` which is configured via an environment variable.*
+   - [jsonpath-rust](https://crates.io/crates/jsonpath-rust)  *The library provides the basic functionality to find the set of the data according to the filtering query.*
    - [jsonschema](https://crates.io/crates/jsonschema)  *JSON schema validaton library*
    - [log](https://crates.io/crates/log)  *A lightweight logging facade for Rust*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
