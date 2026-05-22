@@ -62,8 +62,10 @@
    - [schemars](https://crates.io/crates/schemars)  *Generate JSON Schemas from Rust code*
    - [tokio-retry](https://crates.io/crates/tokio-retry)  *Extensible, asynchronous retry behaviours for futures/tokio*
    - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
+   - [tracing-appender](https://crates.io/crates/tracing-appender)  *Provides utilities for file appenders and making non-blocking writers.*
    - [tracing-core](https://crates.io/crates/tracing-core)  *Core primitives for application-level tracing.*
    - [tracing-futures](https://crates.io/crates/tracing-futures)  *Utilities for instrumenting `futures` with `tracing`.*
+   - [tracing-subscriber](https://crates.io/crates/tracing-subscriber)  *Utilities for implementing and composing `tracing` subscribers.*
    - [tracing](https://crates.io/crates/tracing)  *Application-level tracing for Rust.*
 
 # Best practices
