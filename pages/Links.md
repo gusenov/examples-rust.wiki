@@ -53,12 +53,18 @@
       - [typetag](https://crates.io/crates/typetag)  *Serde serializable and deserializable trait objects*
    - [backoff](https://crates.io/crates/backoff)  *Retry operations with exponential backoff policy.*
    - [chrono](https://crates.io/crates/chrono)  *Date and time library for Rust*
+   - [env_filter](https://crates.io/crates/env_filter)  *Filter log events using environment variables*
+   - [env_logger](https://crates.io/crates/env_logger)  *A logging implementation for `log` which is configured via an environment variable.*
    - [jsonschema](https://crates.io/crates/jsonschema)  *JSON schema validaton library*
+   - [log](https://crates.io/crates/log)  *A lightweight logging facade for Rust*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
    - [reqwest](https://crates.io/crates/reqwest)  *higher level HTTP client library*
    - [schemars](https://crates.io/crates/schemars)  *Generate JSON Schemas from Rust code*
    - [tokio-retry](https://crates.io/crates/tokio-retry)  *Extensible, asynchronous retry behaviours for futures/tokio*
    - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
+   - [tracing-core](https://crates.io/crates/tracing-core)  *Core primitives for application-level tracing.*
+   - [tracing-futures](https://crates.io/crates/tracing-futures)  *Utilities for instrumenting `futures` with `tracing`.*
+   - [tracing](https://crates.io/crates/tracing)  *Application-level tracing for Rust.*
 
 # Best practices
 
