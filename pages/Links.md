@@ -26,7 +26,6 @@
 - [Docs.rs](https://docs.rs/)
 - [freeCodeCamp.org](https://www.youtube.com/@freecodecamp) / [Learn Rust Programming - Complete Course](https://www.youtube.com/watch?v=BpPEoZW5IiY)
 - Medium / [We have polymorphism at home 🦀!](https://medium.com/@alighahremani1377/we-have-polymorphism-at-home-d9f21f5565bf) by *Ali ghahremani*
-- [tokio-rs/tokio](https://github.com/tokio-rs/tokio)  *A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...*
 - DEV Community / [Understanding Lifetimes with Real-World Analogy](https://dev.to/sgchris/understanding-lifetimes-with-real-world-analogy-3n3k)
 - [Context-Generic Programming](https://contextgeneric.dev/)
 - ["Why is the Rust compiler so slow?"](https://sharnoff.io/blog/why-rust-compiler-slow)
@@ -52,6 +51,8 @@
 # Crates
 
 - [crates.io](https://crates.io/)
+   - [github.com/rust-lang](https://github.com/rust-lang/)
+      - [log](https://crates.io/crates/log)  *A lightweight logging facade for Rust*
    - [dtolnay](https://crates.io/users/dtolnay)  *[David Tolnay](https://github.com/dtolnay)*
       - [anyhow](https://crates.io/crates/anyhow)  *Flexible concrete Error type built on std::error::Error*
          - [docs](https://docs.rs/anyhow/)
@@ -64,26 +65,29 @@
          - [docs](https://docs.rs/thiserror/)
       - [typetag-impl](https://crates.io/crates/typetag-impl)  *Implementation detail of the typetag crate*
       - [typetag](https://crates.io/crates/typetag)  *Serde serializable and deserializable trait objects*
+   - [github.com/tokio-rs](https://github.com/tokio-rs)
+      - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
+         - [tokio-rs/tokio](https://github.com/tokio-rs/tokio)  *A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...*
+      - [tracing-appender](https://crates.io/crates/tracing-appender)  *Provides utilities for file appenders and making non-blocking writers.*
+      - [tracing-core](https://crates.io/crates/tracing-core)  *Core primitives for application-level tracing.*
+      - [tracing-futures](https://crates.io/crates/tracing-futures)  *Utilities for instrumenting `futures` with `tracing`.*
+      - [tracing-log](https://crates.io/crates/tracing-log)  *Provides compatibility between `tracing` and the `log` crate.*
+         - [tokio-rs/tracing](https://github.com/tokio-rs/tracing)
+      - [tracing-subscriber](https://crates.io/crates/tracing-subscriber)  *Utilities for implementing and composing `tracing` subscribers.*
+      - [tracing](https://crates.io/crates/tracing)  *Application-level tracing for Rust.
+         - Tokio.rs / Blog / [Diagnostics with Tracing](https://tokio.rs/blog/2019-08-tracing)
+         - [Decrusting the tracing crate](https://www.youtube.com/watch?v=21rtHinFA40) by [Jon Gjengset](https://www.youtube.com/@jonhoo)
+   - [github.com/rust-cli](https://github.com/rust-cli/)
+      - [env_filter](https://crates.io/crates/env_filter)  *Filter log events using environment variables*
+      - [env_logger](https://crates.io/crates/env_logger)  *A logging implementation for `log` which is configured via an environment variable.*
    - [backoff](https://crates.io/crates/backoff)  *Retry operations with exponential backoff policy.*
    - [chrono](https://crates.io/crates/chrono)  *Date and time library for Rust*
-   - [env_filter](https://crates.io/crates/env_filter)  *Filter log events using environment variables*
-   - [env_logger](https://crates.io/crates/env_logger)  *A logging implementation for `log` which is configured via an environment variable.*
    - [jsonpath-rust](https://crates.io/crates/jsonpath-rust)  *The library provides the basic functionality to find the set of the data according to the filtering query.*
    - [jsonschema](https://crates.io/crates/jsonschema)  *JSON schema validaton library*
-   - [log](https://crates.io/crates/log)  *A lightweight logging facade for Rust*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
    - [reqwest](https://crates.io/crates/reqwest)  *higher level HTTP client library*
    - [schemars](https://crates.io/crates/schemars)  *Generate JSON Schemas from Rust code*
    - [tokio-retry](https://crates.io/crates/tokio-retry)  *Extensible, asynchronous retry behaviours for futures/tokio*
-   - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
-   - [tracing-appender](https://crates.io/crates/tracing-appender)  *Provides utilities for file appenders and making non-blocking writers.*
-   - [tracing-core](https://crates.io/crates/tracing-core)  *Core primitives for application-level tracing.*
-   - [tracing-futures](https://crates.io/crates/tracing-futures)  *Utilities for instrumenting `futures` with `tracing`.*
-   - [tracing-log](https://crates.io/crates/tracing-log)  *Provides compatibility between `tracing` and the `log` crate.*
-      - [tokio-rs/tracing](https://github.com/tokio-rs/tracing)
-   - [tracing-subscriber](https://crates.io/crates/tracing-subscriber)  *Utilities for implementing and composing `tracing` subscribers.*
-   - [tracing](https://crates.io/crates/tracing)  *Application-level tracing for Rust.
-      - [Decrusting the tracing crate](https://www.youtube.com/watch?v=21rtHinFA40) by [Jon Gjengset](https://www.youtube.com/@jonhoo)
 
 # Best practices
 
