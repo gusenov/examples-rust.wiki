@@ -48,15 +48,20 @@
 - [Caroline Morton](https://www.carolinemorton.co.uk/)
    - [Why Rust for Data-Intensive Applications](https://www.carolinemorton.co.uk/blog/why-rust-for-data-intensive-applications/)  *Explores why Rust matters for research data pipelines - not for performance, but for correctness. Learn how Rust's type system prevents data failures.*
 - [rust-unofficial/awesome-rust](https://github.com/rust-unofficial/awesome-rust)  *A curated list of Rust code and resources.*
+
+# Crates
+
 - [crates.io](https://crates.io/)
    - [dtolnay](https://crates.io/users/dtolnay)  *[David Tolnay](https://github.com/dtolnay)*
       - [anyhow](https://crates.io/crates/anyhow)  *Flexible concrete Error type built on std::error::Error*
+         - [docs](https://docs.rs/anyhow/)
       - [quote](https://crates.io/crates/quote)  *Quasi-quoting macro quote!(...)*
       - [serde](https://crates.io/crates/serde)  *A generic serialization/deserialization framework*
       - [serde_json](https://crates.io/crates/serde_json)  *A JSON serialization file format*
       - [syn](https://crates.io/crates/syn)  *Parser for Rust source code*
       - [thiserror-impl](https://crates.io/crates/thiserror-impl)  *Implementation detail of the `thiserror` crate*
       - [thiserror](https://crates.io/crates/thiserror)  *derive(Error)*
+         - [docs](https://docs.rs/thiserror/)
       - [typetag-impl](https://crates.io/crates/typetag-impl)  *Implementation detail of the typetag crate*
       - [typetag](https://crates.io/crates/typetag)  *Serde serializable and deserializable trait objects*
    - [backoff](https://crates.io/crates/backoff)  *Retry operations with exponential backoff policy.*
@@ -74,8 +79,11 @@
    - [tracing-appender](https://crates.io/crates/tracing-appender)  *Provides utilities for file appenders and making non-blocking writers.*
    - [tracing-core](https://crates.io/crates/tracing-core)  *Core primitives for application-level tracing.*
    - [tracing-futures](https://crates.io/crates/tracing-futures)  *Utilities for instrumenting `futures` with `tracing`.*
+   - [tracing-log](https://crates.io/crates/tracing-log)  *Provides compatibility between `tracing` and the `log` crate.*
+      - [tokio-rs/tracing](https://github.com/tokio-rs/tracing)
    - [tracing-subscriber](https://crates.io/crates/tracing-subscriber)  *Utilities for implementing and composing `tracing` subscribers.*
-   - [tracing](https://crates.io/crates/tracing)  *Application-level tracing for Rust.*
+   - [tracing](https://crates.io/crates/tracing)  *Application-level tracing for Rust.
+      - [Decrusting the tracing crate](https://www.youtube.com/watch?v=21rtHinFA40) by [Jon Gjengset](https://www.youtube.com/@jonhoo)
 
 # Best practices
 
@@ -111,6 +119,7 @@
    - [🔗](https://www.lurklurk.org/effective-rust/)
 - **[Beginning Rust Programming](https://www.wiley.com/en-us/Beginning+Rust+Programming-p-9781119712978)** by *Ric Messier* - 416 pages
 - **[Practical System Programming for Rust Developers. Build fast and secure software for Linux/Unix systems with the help of practical examples](https://www.packtpub.com/product/practical-system-programming-for-rust-developers/9781800560963)** by *Prabhu Eshwarla* - 388 pages
+- [Zero To Production In Rust](https://www.zero2prod.com/index.html) by *Luca Palmieri*
 
 # Command-Line
 
@@ -172,6 +181,8 @@
 
 # Error Handling
 
+- “the book,” [The Rust Programming Language](https://doc.rust-lang.org/stable/book/index.html)
+   - [Error Handling](https://doc.rust-lang.org/book/ch09-00-error-handling.html)
 - [Comprehensive Rust 🦀](https://google.github.io/comprehensive-rust/) / [Error Handling](https://google.github.io/comprehensive-rust/error-handling.html)
    - [thiserror](https://google.github.io/comprehensive-rust/error-handling/thiserror.html)
    - [anyhow](https://google.github.io/comprehensive-rust/error-handling/anyhow.html)
@@ -182,12 +193,15 @@
    - [Your Errors Are Data Too](https://www.carolinemorton.co.uk/blog/rust-errors-data-quality/)  *How Rust's error handling patterns let you treat errors as structured observations about your data - capturing context, categorising failures, and producing data quality reports as first-class pipeline outputs.*
 - [Rust’s Result and Option types make elegant APIs](https://bitfieldconsulting.com/posts/rust-errors-option-result)
    - r/rust / [Rust error handling is perfect actually](https://www.reddit.com/r/rust/comments/1ffz3fn/rust_error_handling_is_perfect_actually/)
+- [Zero To Production In Rust](https://www.zero2prod.com/index.html) by *Luca Palmieri*
+   - [Error Handling In Rust - A Deep Dive](https://www.lpalmieri.com/posts/error-handling-rust/)
 
 # Logging
 
 - **Logs and tracing in Rust** by [Caroline Morton](https://www.carolinemorton.co.uk/)
    - [Fundamentals](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)  *An introduction to logging and tracing in Rust, covering some of the philosophy behind logging and how to set up a basic tracing subscriber in your Rust projects.*
    - [Structured Fields and Spans](https://www.carolinemorton.co.uk/blog/rust-tracing-structured-fields-and-spans/)  *How to use structured fields and spans in the Rust tracing crate to add context to your logs and understand the flow of execution in your code.*
+- shuttle / [Logging in Rust (2025)](https://www.shuttle.dev/blog/2023/09/20/logging-in-rust)
 
 # Design Patterns
 
