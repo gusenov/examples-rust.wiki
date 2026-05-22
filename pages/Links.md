@@ -1,6 +1,8 @@
 # Curriculum, roadmaps
 
 - [roadmap.sh/rust](https://roadmap.sh/rust)
+- Хабр
+   - [От «Hello, World» до коммита в rustc: Roadmap Rust-разработчика на 2026 год](https://habr.com/ru/articles/1033730/)
 
 # misc.
 
@@ -29,7 +31,10 @@
 - [Context-Generic Programming](https://contextgeneric.dev/)
 - ["Why is the Rust compiler so slow?"](https://sharnoff.io/blog/why-rust-compiler-slow)
    - Хабр / [«Почему компилятор Rust такой медленный?»](https://habr.com/ru/articles/922534/)
-- Хабр / [Что происходит после fn main() в Rust?](https://habr.com/ru/companies/beget/articles/972248/)
+- Хабр
+   - [Что происходит после fn main() в Rust?](https://habr.com/ru/companies/beget/articles/972248/)
+   - [Нестандартные фичи Rust, которые вы полюбите](https://habr.com/ru/companies/beget/articles/995022/)
+   - [Rust прячет инструменты там, где вы их не ищете](https://habr.com/ru/companies/beget/articles/1009984/)
 - Medium / [The Secret Architecture Behind Rust’s Ultra-Fast Binaries — A Deep Linker Journey](https://medium.com/@theopinionatedev/the-secret-architecture-behind-rusts-ultra-fast-binaries-a-deep-linker-journey-7664b1c7d3a8)
 - SecurityLab.ru / [Даже создателю Rust кажется, что Rust слишком сложный. Встречайте Rue](https://www.securitylab.ru/news/567746.php)
 - YouTube
@@ -40,6 +45,9 @@
       - [Showcase](https://www.youtube.com/playlist?list=PLZaoyhMXgBzpr9Czgxj953GcUDkGlwa-Y)
       - [Convince your boss to use Rust](https://www.youtube.com/playlist?list=PLZaoyhMXgBzqkaLKR8HHWZaASMvW4gRtZ)
 - LogRocket / [#rust](https://blog.logrocket.com/tag/rust/)
+- [Caroline Morton](https://www.carolinemorton.co.uk/)
+   - [Why Rust for Data-Intensive Applications](https://www.carolinemorton.co.uk/blog/why-rust-for-data-intensive-applications/)  *Explores why Rust matters for research data pipelines - not for performance, but for correctness. Learn how Rust's type system prevents data failures.*
+- [rust-unofficial/awesome-rust](https://github.com/rust-unofficial/awesome-rust)  *A curated list of Rust code and resources.*
 - [crates.io](https://crates.io/)
    - [dtolnay](https://crates.io/users/dtolnay)  *[David Tolnay](https://github.com/dtolnay)*
       - [anyhow](https://crates.io/crates/anyhow)  *Flexible concrete Error type built on std::error::Error*
@@ -84,6 +92,8 @@
 
 # Typing
 
+- [Caroline Morton](https://www.carolinemorton.co.uk/)
+   - [Why Use Newtypes? Encoding Domain Knowledge in the Type System](https://www.carolinemorton.co.uk/blog/rust-newtype-domain-knowledge/)  *How Rust's newtype pattern lets you encode domain knowledge - valid ranges, clinical thresholds, meaningful operations - directly into the type system, so the compiler enforces what you already know to be true about your data.*
 - [Higher Kinded Types in Rust](https://hugopeters.me/posts/14/) by *Hugo Peters*
 
 # Community
@@ -96,6 +106,9 @@
 
 # Books
 
+- **Effective Rust. 35 Specific Ways to Improve Your Rust Code** by *David Drysdale*
+   - [🔗](https://effective-rust.com/)
+   - [🔗](https://www.lurklurk.org/effective-rust/)
 - **[Beginning Rust Programming](https://www.wiley.com/en-us/Beginning+Rust+Programming-p-9781119712978)** by *Ric Messier* - 416 pages
 - **[Practical System Programming for Rust Developers. Build fast and secure software for Linux/Unix systems with the help of practical examples](https://www.packtpub.com/product/practical-system-programming-for-rust-developers/9781800560963)** by *Prabhu Eshwarla* - 388 pages
 
@@ -106,6 +119,8 @@
 
 # Courses
 
+- [Comprehensive Rust 🦀](https://google.github.io/comprehensive-rust/)  *is a free Rust course developed by the Android team at Google.*
+   - [google/comprehensive-rust](https://github.com/google/comprehensive-rust)  *This is the Rust course used by the Android team at Google. It provides you the material to quickly teach Rust.*
 - [microsoft/RustTraining](https://github.com/microsoft/RustTraining)  *Beginner, advanced, expert level Rust training material*
 - Stepik / [Rust 🦀: Начальный уровень](https://stepik.org/course/195449/promo)
 - Senior Junior / [Rust](https://senjun.ru/courses/rust/)
@@ -157,9 +172,37 @@
 
 # Error Handling
 
+- [Comprehensive Rust 🦀](https://google.github.io/comprehensive-rust/) / [Error Handling](https://google.github.io/comprehensive-rust/error-handling.html)
+   - [thiserror](https://google.github.io/comprehensive-rust/error-handling/thiserror.html)
+   - [anyhow](https://google.github.io/comprehensive-rust/error-handling/anyhow.html)
+- [Caroline Morton](https://www.carolinemorton.co.uk/)
+   - **Error Handling in Rust**
+      - [Fundamentals](https://www.carolinemorton.co.uk/blog/rust-error-handling-fundamentals/)  *A clear, practical guide to Rust error handling: panic, Result, ?, unwrap, and expect - written for Rust developers who want clarity without jargon.*
+      - [anyhow and thiserror](https://www.carolinemorton.co.uk/blog/rust-error-handling-anyhow-thiserror/)  *Practical Rust error handling beyond the basics: add context with anyhow and define typed errors with thiserror.*
+   - [Your Errors Are Data Too](https://www.carolinemorton.co.uk/blog/rust-errors-data-quality/)  *How Rust's error handling patterns let you treat errors as structured observations about your data - capturing context, categorising failures, and producing data quality reports as first-class pipeline outputs.*
 - [Rust’s Result and Option types make elegant APIs](https://bitfieldconsulting.com/posts/rust-errors-option-result)
    - r/rust / [Rust error handling is perfect actually](https://www.reddit.com/r/rust/comments/1ffz3fn/rust_error_handling_is_perfect_actually/)
 
+# Logging
+
+- **Logs and tracing in Rust** by [Caroline Morton](https://www.carolinemorton.co.uk/)
+   - [Fundamentals](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)  *An introduction to logging and tracing in Rust, covering some of the philosophy behind logging and how to set up a basic tracing subscriber in your Rust projects.*
+   - [Structured Fields and Spans](https://www.carolinemorton.co.uk/blog/rust-tracing-structured-fields-and-spans/)  *How to use structured fields and spans in the Rust tracing crate to add context to your logs and understand the flow of execution in your code.*
+
 # Design Patterns
 
+- [Rust Design Patterns](https://rust-unofficial.github.io/patterns/)
+   - [rust-unofficial/patterns](https://github.com/rust-unofficial/patterns)  *A catalogue of Rust design patterns, anti-patterns and idioms*
 - [lpxxn/rust-design-pattern](https://github.com/lpxxn/rust-design-pattern)  *rust design patterns*
+
+# Serialization
+
+- [Caroline Morton](https://www.carolinemorton.co.uk/)
+   - [Serde Rust: Data Serialisation for Data Scientists](https://www.carolinemorton.co.uk/blog/rust-serde-data-pipelines/)  *Practical Rust patterns for building validated data pipelines with Serde. Custom deserialisers, domain-constrained types, streaming CSV processing, and structured error handling for messy real-world data.*
+
+# Functional
+
+- [Caroline Morton](https://www.carolinemorton.co.uk/)
+   - [Accidental Functional Programming in Rust (From an Epidemiologist's Perspective)](https://www.carolinemorton.co.uk/blog/functional-programming-rust-scientific-software/)  *Rust quietly pushes you into functional patterns. An epidemiologist explains Result, match, enums, iterators, and when readability beats idioms.*
+- Хабр
+   - [Функциональный Rust. Глава 0: Зачем нужно ФП?](https://habr.com/ru/articles/1018790/)
