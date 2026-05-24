@@ -694,6 +694,19 @@ fn value_in_cents(coin: Coin) -> u8 {
 }
 ```
 
+you can match patterns against literals directly
+
+```rust
+    let x = 1;
+
+    match x {
+        1 => println!("one"),
+        2 => println!("two"),
+        3 => println!("three"),
+        _ => println!("anything"),
+    }
+```
+
 Указание типа переменной и сравнение:
 
 ```rust
@@ -716,20 +729,35 @@ match guess.cmp(&secret_number) {
 }
 ```
 
-you can match patterns against literals directly
+Выполнение множества строк кода в match arm:
+
+```rust
+fn value_in_cents(coin: Coin) -> u8 {
+    match coin {
+        Coin::Penny => {
+            println!("Lucky penny!");
+            1
+        }
+        Coin::Nickel => 5,
+        Coin::Dime => 10,
+        Coin::Quarter => 25,
+    }
+}
+```
+
+Matching Multiple Patterns
 
 ```rust
     let x = 1;
 
     match x {
-        1 => println!("one"),
-        2 => println!("two"),
+        1 | 2 => println!("one or two"),
         3 => println!("three"),
         _ => println!("anything"),
     }
 ```
 
-Binding:
+#### Binding
 
 ```rust
 #[derive(Debug)] // so we can inspect the state in a minute
@@ -772,34 +800,6 @@ A `match` expression with an arm that introduces a new variable which shadows an
     }
 
     println!("at the end: x = {x:?}, y = {y}");
-```
-
-Выполнение множества строк кода в match arm:
-
-```rust
-fn value_in_cents(coin: Coin) -> u8 {
-    match coin {
-        Coin::Penny => {
-            println!("Lucky penny!");
-            1
-        }
-        Coin::Nickel => 5,
-        Coin::Dime => 10,
-        Coin::Quarter => 25,
-    }
-}
-```
-
-Matching Multiple Patterns
-
-```rust
-    let x = 1;
-
-    match x {
-        1 | 2 => println!("one or two"),
-        3 => println!("three"),
-        _ => println!("anything"),
-    }
 ```
 
 #### catch-all pattern
