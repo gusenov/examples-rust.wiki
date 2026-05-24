@@ -135,11 +135,13 @@
 - [Comprehensive Rust 🦀](https://google.github.io/comprehensive-rust/)  *is a free Rust course developed by the Android team at Google.*
    - [google/comprehensive-rust](https://github.com/google/comprehensive-rust)  *This is the Rust course used by the Android team at Google. It provides you the material to quickly teach Rust.*
 - [microsoft/RustTraining](https://github.com/microsoft/RustTraining)  *Beginner, advanced, expert level Rust training material*
-- Stepik / [Rust 🦀: Начальный уровень](https://stepik.org/course/195449/promo)
+- Stepik / [Rust](https://stepik.org/catalog/326)
+   - [Rust 🦀: Начальный уровень](https://stepik.org/course/195449/promo)
 - Senior Junior / [Rust](https://senjun.ru/courses/rust/)
 - YouTube
-   - [Rust Crash Course Tutorial for Beginners](https://www.youtube.com/playlist?list=PLPoSdR46FgI412aItyJhj2bF66cudB6Qs) by [Francesco Ciulla](https://www.youtube.com/@francescociulla)
-   - [📈 The Rust Developer Roadmap (2026 Edition)](https://www.youtube.com/playlist?list=PLPoSdR46FgI5QaLuj6muwN2T8WHUfV3AF) by [Francesco Ciulla](https://www.youtube.com/@francescociulla)
+   - [Francesco Ciulla](https://www.youtube.com/@francescociulla)
+      - [Rust Crash Course Tutorial for Beginners](https://www.youtube.com/playlist?list=PLPoSdR46FgI412aItyJhj2bF66cudB6Qs) 
+      - [📈 The Rust Developer Roadmap (2026 Edition)](https://www.youtube.com/playlist?list=PLPoSdR46FgI5QaLuj6muwN2T8WHUfV3AF)
 
 # [Axum](https://github.com/tokio-rs/axum)
 
