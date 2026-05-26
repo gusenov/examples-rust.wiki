@@ -148,6 +148,171 @@ println!("{r3}");
 
 
 
+# Lifetimes
+
+## Lifetime Annotation Syntax
+
+```rust
+&i32        // a reference
+&'a i32     // a reference with an explicit lifetime
+&'a mut i32 // a mutable reference with an explicit lifetime
+```
+
+## In Function Signatures
+
+The `longest` function definition specifying that all the references in the signature must have the same lifetime `'a`
+
+```rust
+// We want the signature to express the following constraint: 
+// The returned reference will be valid as long as both of the parameters are valid.
+fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
+    if x.len() > y.len() { x } else { y }
+
+    //let result = String::from("really long string");
+    //result.as_str()
+    // this implementation will fail to compile because the return value lifetime is not related to the lifetime of the parameters at all. 
+
+}
+
+// A main function that calls the longest function to find the longer of two string slices
+fn main() {
+    let string1 = String::from("abcd");
+    let string2 = "xyz";
+    let result = longest(string1.as_str(), string2);
+    println!("The longest string is {result}");
+
+    // Using the longest function with references to String values that have different concrete lifetimes
+    let string1 = String::from("long string is long");
+    {
+        let string2 = String::from("xyz");
+        let result = longest(string1.as_str(), string2.as_str());
+        println!("The longest string is {result}");
+    }
+
+    // Attempting to use result after string2 has gone out of scope
+    let string1 = String::from("long string is long");
+    let result;
+    {
+        let string2 = String::from("xyz");
+        result = longest(string1.as_str(), string2.as_str());
+    }
+    //println!("The longest string is {result}");  // error[E0597]: `string2` does not live long enough
+}
+```
+
+## Relationships
+
+if we changed the implementation of the `longest` function to always return the first parameter rather than the longest string slice, we wouldn’t need to specify a lifetime on the `y` parameter.
+
+```rust
+fn longest<'a>(x: &'a str, y: &str) -> &'a str {
+    x
+}
+```
+
+## In Struct Definitions
+
+A struct that holds a reference, requiring a lifetime annotation
+
+```rust
+struct ImportantExcerpt<'a> {
+    part: &'a str,
+}
+
+fn main() {
+    let novel = String::from("Call me Ishmael. Some years ago...");
+    let first_sentence = novel.split('.').next().unwrap();
+    let i = ImportantExcerpt {
+        part: first_sentence,
+    };
+}
+```
+
+## Lifetime Elision
+
+borrow checker could infer the lifetimes in these situations and wouldn’t need explicit annotations.
+
+```rust
+//fn first_word<'a>(s: &'a str) -> &'a str {
+fn first_word(s: &str) -> &str {
+    let bytes = s.as_bytes();
+
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &s[0..i];
+        }
+    }
+
+    &s[..]
+}
+```
+
+The patterns programmed into Rust’s analysis of references are called the *lifetime elision rules*.
+
+1. The first rule is that the compiler assigns a lifetime parameter to each parameter that’s a reference. In other words, a function with one parameter gets one lifetime parameter: `fn foo<'a>(x: &'a i32);` a function with two parameters gets two separate lifetime parameters: `fn foo<'a, 'b>(x: &'a i32, y: &'b i32);` and so on.
+2. The second rule is that, if there is exactly one input lifetime parameter, that lifetime is assigned to all output lifetime parameters: `fn foo<'a>(x: &'a i32) -> &'a i32`.
+3. The third rule is that, if there are multiple input lifetime parameters, but one of them is `&self` or `&mut self` because this is a method, the lifetime of `self` is assigned to all output lifetime parameters. This third rule makes methods much nicer to read and write because fewer symbols are necessary.
+
+## In Method Definitions
+
+```rust
+// The lifetime parameter declaration after impl and its use after the type name are required,
+impl<'a> ImportantExcerpt<'a> {
+    // but because of the first elision rule, we’re not required to annotate the lifetime of the reference to self.
+    fn level(&self) -> i32 {
+        3
+    }
+}
+```
+
+Here is an example where the third lifetime elision rule applies:
+There are two input lifetimes, so Rust applies the first lifetime elision rule and gives both `&self` and `announcement` their own lifetimes. 
+Then, because one of the parameters is `&self`, the return type gets the lifetime of `&self`, and all lifetimes have been accounted for.
+
+```rust
+impl<'a> ImportantExcerpt<'a> {
+    fn announce_and_return_part(&self, announcement: &str) -> &str {
+        println!("Attention please: {announcement}");
+        self.part
+    }
+}
+```
+
+## The Static Lifetime
+
+One special lifetime we need to discuss is `'static`, which denotes that the affected reference can live for the entire duration of the program. 
+All string literals have the `'static` lifetime, which we can annotate as follows:
+
+```rust
+let s: &'static str = "I have a static lifetime.";
+```
+
+The text of this string is stored directly in the program’s binary, which is always available. 
+Therefore, the lifetime of all string literals is `'static`.
+
+---
+
+syntax of specifying generic type parameters, trait bounds, and lifetimes all in one function
+
+```rust
+use std::fmt::Display;
+
+fn longest_with_an_announcement<'a, T>(
+    x: &'a str,
+    y: &'a str,
+    ann: T,
+) -> &'a str
+where
+    T: Display,
+{
+    println!("Announcement! {ann}");
+    if x.len() > y.len() { x } else { y }
+}
+```
+
+
+
+
 # Типы данных
 
 ## Скалярные типы
@@ -817,6 +982,113 @@ Using an underscore within patterns that match `Some` variants when we don’t n
     }
 
     println!("setting is {setting_value:?}");
+```
+
+
+
+
+# Collections (data structures)
+
+## Vector
+
+### Creating
+
+Creating a new, empty vector to hold values of type `i32`
+
+```rust
+let v: Vec<i32> = Vec::new();
+```
+
+Creating a new vector containing values
+
+```rust
+let v = vec![1, 2, 3];
+```
+
+Defining an enum to store values of different types in one vector
+
+```rust
+enum SpreadsheetCell {
+    Int(i32),
+    Float(f64),
+    Text(String),
+}
+
+let row = vec![
+    SpreadsheetCell::Int(3),
+    SpreadsheetCell::Text(String::from("blue")),
+    SpreadsheetCell::Float(10.12),
+];
+```
+
+Using an enum initializer with the `map` method to create a `Status` instance from numbers
+
+```rust
+    enum Status {
+        Value(u32),
+        Stop,
+    }
+
+    let list_of_statuses: Vec<Status> = (0u32..20).map(Status::Value).collect();
+```
+
+Showing where the vector and its elements are dropped
+
+```rust
+{
+    let v = vec![1, 2, 3, 4];
+
+    // do stuff with v
+} // <- v goes out of scope and is freed here
+```
+
+### Add
+
+Using the push method to add values to a vector
+
+```rust
+let mut v = Vec::new();
+v.push(5);
+v.push(6);
+v.push(7);
+v.push(8);
+```
+
+### Access
+
+Using indexing syntax and using the get method to access an item in a vector
+
+```rust
+let v = vec![1, 2, 3, 4, 5];
+
+let third: &i32 = &v[2];
+println!("The third element is {third}");
+
+let third: Option<&i32> = v.get(2);
+match third {
+    Some(third) => println!("The third element is {third}"),
+    None => println!("There is no third element."),
+}
+```
+
+### Iterating
+
+Printing each element in a vector by iterating over the elements using a for loop
+
+```rust
+let v = vec![100, 32, 57];
+for i in &v {
+    println!("{i}");
+}
+```
+
+Iterating over mutable references to elements in a vector
+
+```rust
+    let mut v = vec![100, 32, 57];
+    for i in &mut v {
+        *i += 50;
+    }
 ```
 
 
@@ -2225,6 +2497,47 @@ pub fn setup() {
 ```
 
 If our project is a binary crate that only contains a *src/main.rs* file and doesn’t have a *src/lib.rs* file, we can’t create integration tests in the *tests* directory and bring functions defined in the *src/main.rs* file into scope with a `use` statement.
+
+
+
+
+# OOP
+
+## Encapsulation
+
+```rust
+pub struct AveragedCollection {
+    list: Vec<i32>,
+    average: f64,
+}
+
+impl AveragedCollection {
+    pub fn add(&mut self, value: i32) {
+        self.list.push(value);
+        self.update_average();
+    }
+
+    pub fn remove(&mut self) -> Option<i32> {
+        let result = self.list.pop();
+        match result {
+            Some(value) => {
+                self.update_average();
+                Some(value)
+            }
+            None => None,
+        }
+    }
+
+    pub fn average(&self) -> f64 {
+        self.average
+    }
+
+    fn update_average(&mut self) {
+        let total: i32 = self.list.iter().sum();
+        self.average = total as f64 / self.list.len() as f64;
+    }
+}
+```
 
 
 
