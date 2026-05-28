@@ -226,3 +226,7 @@
    - [Accidental Functional Programming in Rust (From an Epidemiologist's Perspective)](https://www.carolinemorton.co.uk/blog/functional-programming-rust-scientific-software/)  *Rust quietly pushes you into functional patterns. An epidemiologist explains Result, match, enums, iterators, and when readability beats idioms.*
 - Хабр
    - [Функциональный Rust. Глава 0: Зачем нужно ФП?](https://habr.com/ru/articles/1018790/)
+
+# Monetization
+
+- [r/rustjobs](https://www.reddit.com/r/rustjobs/)
