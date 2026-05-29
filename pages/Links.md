@@ -1,13 +1,7 @@
-# Curriculum, roadmaps
-
-- [roadmap.sh/rust](https://roadmap.sh/rust)
-- Хабр
-   - [От «Hello, World» до коммита в rustc: Roadmap Rust-разработчика на 2026 год](https://habr.com/ru/articles/1033730/)
-
-# misc.
+# Official
 
 - [Rust Programming Language](https://www.rust-lang.org/)
-   - Rust Documentation
+   - [Rust Documentation](https://doc.rust-lang.org/)
       - [stable](https://doc.rust-lang.org/stable/)
          - “the book,” [The Rust Programming Language](https://doc.rust-lang.org/stable/book/index.html)
             - [Язык программирования Rust](https://doc.rust-lang.ru/stable/book/)
@@ -17,9 +11,19 @@
          - [The Unstable Book](https://doc.rust-lang.org/beta/unstable-book/index.html)  *has documentation for unstable features.*
             - [instrument_xray](https://doc.rust-lang.org/beta/unstable-book/compiler-flags/instrument-xray.html)
       - [The Rust Reference](https://doc.rust-lang.org/reference/)
-   - Rust Blog
+   - [Rust Blog](https://blog.rust-lang.org/)
       - [Announcing Rust 1.87.0 and ten years of Rust!](https://blog.rust-lang.org/2025/05/15/Rust-1.87.0/)
          - Хабр / [Rust 1.87.0: 10 лет Rust, анонимные каналы, безопасный вызов встроенных интринсиков](https://habr.com/ru/articles/910204/)
+- [`no_std` projects](https://web.archive.org/web/20170413064023/https://doc.rust-lang.org/book/no-stdlib.html)  *20170413064023*
+
+# Curriculum, roadmaps
+
+- [roadmap.sh/rust](https://roadmap.sh/rust)
+- Хабр
+   - [От «Hello, World» до коммита в rustc: Roadmap Rust-разработчика на 2026 год](https://habr.com/ru/articles/1033730/)
+
+# misc.
+
 - [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/)
 - [A Gentle Introduction to Rust](https://stevedonovan.github.io/rust-gentle-intro/)
 - [Tproger / Rust](https://tproger.ru/tag/rust/)
@@ -47,8 +51,16 @@
 - [Caroline Morton](https://www.carolinemorton.co.uk/)
    - [Why Rust for Data-Intensive Applications](https://www.carolinemorton.co.uk/blog/why-rust-for-data-intensive-applications/)  *Explores why Rust matters for research data pipelines - not for performance, but for correctness. Learn how Rust's type system prevents data failures.*
 - [rust-unofficial/awesome-rust](https://github.com/rust-unofficial/awesome-rust)  *A curated list of Rust code and resources.*
+   - CLI tools
+   - [ORMs](https://github.com/rust-unofficial/awesome-rust#database-1)
+   - [operating systems](https://github.com/rust-unofficial/awesome-rust#operating-systems)
+   - [games](https://github.com/rust-unofficial/awesome-rust#games)
 - DesignIsRefactoring.com / [Refactoring Rust: Primitive Obsession](https://www.designisrefactoring.com/2016/08/31/refactoring-rust-primitive-obsession/)
 - [Value Objects in Rust](https://berk.es/2022/09/28/value-objects-in-rust/) by *Bèr Kessels*
+- exercism.org
+   - [About Rust](https://exercism.org/tracks/rust/about)
+   - [How to learn Rust](https://exercism.org/docs/tracks/rust/learning)
+   - [crates](https://github.com/exercism/rust-test-runner/blob/main/local-registry/Cargo.toml)
 
 # Crates
 
@@ -233,3 +245,7 @@
 # Monetization
 
 - [r/rustjobs](https://www.reddit.com/r/rustjobs/)
+
+# [RustRover](https://www.jetbrains.com/rust/)  *A powerful IDE for Rust*  (Free for non-commercial use)
+
+- [Support for conditional compilation](https://www.jetbrains.com/help/rust/rust-cfg-support.html)
