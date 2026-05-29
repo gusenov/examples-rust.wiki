@@ -47,6 +47,7 @@
 - [Caroline Morton](https://www.carolinemorton.co.uk/)
    - [Why Rust for Data-Intensive Applications](https://www.carolinemorton.co.uk/blog/why-rust-for-data-intensive-applications/)  *Explores why Rust matters for research data pipelines - not for performance, but for correctness. Learn how Rust's type system prevents data failures.*
 - [rust-unofficial/awesome-rust](https://github.com/rust-unofficial/awesome-rust)  *A curated list of Rust code and resources.*
+- DesignIsRefactoring.com / [Refactoring Rust: Primitive Obsession](https://www.designisrefactoring.com/2016/08/31/refactoring-rust-primitive-obsession/)
 
 # Crates
 
