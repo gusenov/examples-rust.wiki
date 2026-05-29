@@ -209,6 +209,7 @@
 - **Logs and tracing in Rust** by [Caroline Morton](https://www.carolinemorton.co.uk/)
    - [Fundamentals](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)  *An introduction to logging and tracing in Rust, covering some of the philosophy behind logging and how to set up a basic tracing subscriber in your Rust projects.*
    - [Structured Fields and Spans](https://www.carolinemorton.co.uk/blog/rust-tracing-structured-fields-and-spans/)  *How to use structured fields and spans in the Rust tracing crate to add context to your logs and understand the flow of execution in your code.*
+   - [From Terminal to Grafana](https://www.carolinemorton.co.uk/blog/rust-tracing-grafana-loki/)  *How to ship structured logs from a Rust application to Grafana Loki and query them, with a complete local setup using Docker Compose.*
 - shuttle / [Logging in Rust (2025)](https://www.shuttle.dev/blog/2023/09/20/logging-in-rust)
 
 # Design Patterns
