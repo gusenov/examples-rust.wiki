@@ -57,10 +57,11 @@
    - [games](https://github.com/rust-unofficial/awesome-rust#games)
 - DesignIsRefactoring.com / [Refactoring Rust: Primitive Obsession](https://www.designisrefactoring.com/2016/08/31/refactoring-rust-primitive-obsession/)
 - [Value Objects in Rust](https://berk.es/2022/09/28/value-objects-in-rust/) by *Bèr Kessels*
-- exercism.org
+- exercism / [Rust](https://exercism.org/tracks/rust)
    - [About Rust](https://exercism.org/tracks/rust/about)
    - [How to learn Rust](https://exercism.org/docs/tracks/rust/learning)
    - [crates](https://github.com/exercism/rust-test-runner/blob/main/local-registry/Cargo.toml)
+- [How to to_string in Rust](https://loige.co/how-to-to-string-in-rust/) by *Luciano Mammino*
 
 # Crates
 
