@@ -216,6 +216,7 @@
    - r/rust / [Rust error handling is perfect actually](https://www.reddit.com/r/rust/comments/1ffz3fn/rust_error_handling_is_perfect_actually/)
 - [Zero To Production In Rust](https://www.zero2prod.com/index.html) by *Luca Palmieri*
    - [Error Handling In Rust - A Deep Dive](https://www.lpalmieri.com/posts/error-handling-rust/)
+- [The recent cloudflare outage was caused in part by an `unwrap()` being called on an `Err` value.](https://blog.cloudflare.com/18-november-2025-outage/#memory-preallocation)
 
 # Logging
 
