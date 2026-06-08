@@ -97,6 +97,7 @@
       - [env_logger](https://crates.io/crates/env_logger)  *A logging implementation for `log` which is configured via an environment variable.*
    - [backoff](https://crates.io/crates/backoff)  *Retry operations with exponential backoff policy.*
    - [chrono](https://crates.io/crates/chrono)  *Date and time library for Rust*
+   - [http](https://crates.io/crates/http)  *A set of types for representing HTTP requests and responses.*
    - [jsonpath-rust](https://crates.io/crates/jsonpath-rust)  *The library provides the basic functionality to find the set of the data according to the filtering query.*
    - [jsonschema](https://crates.io/crates/jsonschema)  *JSON schema validaton library*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
