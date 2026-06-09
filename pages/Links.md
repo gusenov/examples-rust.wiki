@@ -87,9 +87,12 @@
       - [tracing-core](https://crates.io/crates/tracing-core)  *Core primitives for application-level tracing.*
       - [tracing-futures](https://crates.io/crates/tracing-futures)  *Utilities for instrumenting `futures` with `tracing`.*
       - [tracing-log](https://crates.io/crates/tracing-log)  *Provides compatibility between `tracing` and the `log` crate.*
+         - The two crates are also compatible: you can bridge `tracing` events to `log` consumers (and vice versa) using the `tracing-log` crate, so adopting `tracing` does not mean abandoning libraries that use `log`. [🔗](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)
          - [tokio-rs/tracing](https://github.com/tokio-rs/tracing)
       - [tracing-subscriber](https://crates.io/crates/tracing-subscriber)  *Utilities for implementing and composing `tracing` subscribers.*
+         - allows us to collect our emitted events and do something deliberate with them. [🔗](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)
       - [tracing](https://crates.io/crates/tracing)  *Application-level tracing for Rust.
+         - is the core crate that provides some useful macros for emitting logs, and something called spans [🔗](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)
          - Tokio.rs / Blog / [Diagnostics with Tracing](https://tokio.rs/blog/2019-08-tracing)
          - [Decrusting the tracing crate](https://www.youtube.com/watch?v=21rtHinFA40) by [Jon Gjengset](https://www.youtube.com/@jonhoo)
    - [github.com/rust-cli](https://github.com/rust-cli/)
@@ -100,6 +103,7 @@
    - [http](https://crates.io/crates/http)  *A set of types for representing HTTP requests and responses.*
    - [jsonpath-rust](https://crates.io/crates/jsonpath-rust)  *The library provides the basic functionality to find the set of the data according to the filtering query.*
    - [jsonschema](https://crates.io/crates/jsonschema)  *JSON schema validaton library*
+   - [log4rs](https://crates.io/crates/log4rs)  *A highly configurable multi-output logging implementation for the `log` facade*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
    - [reqwest](https://crates.io/crates/reqwest)  *higher level HTTP client library*
    - [schemars](https://crates.io/crates/schemars)  *Generate JSON Schemas from Rust code*
