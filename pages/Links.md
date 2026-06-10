@@ -66,48 +66,23 @@
 # Crates
 
 - [crates.io](https://crates.io/)
-   - [github.com/rust-lang](https://github.com/rust-lang/)
-      - [log](https://crates.io/crates/log)  *A lightweight logging facade for Rust*
    - [dtolnay](https://crates.io/users/dtolnay)  *[David Tolnay](https://github.com/dtolnay)*
-      - [anyhow](https://crates.io/crates/anyhow)  *Flexible concrete Error type built on std::error::Error*
-         - [docs](https://docs.rs/anyhow/)
       - [quote](https://crates.io/crates/quote)  *Quasi-quoting macro quote!(...)*
-      - [serde](https://crates.io/crates/serde)  *A generic serialization/deserialization framework*
-      - [serde_json](https://crates.io/crates/serde_json)  *A JSON serialization file format*
       - [syn](https://crates.io/crates/syn)  *Parser for Rust source code*
-      - [thiserror-impl](https://crates.io/crates/thiserror-impl)  *Implementation detail of the `thiserror` crate*
-      - [thiserror](https://crates.io/crates/thiserror)  *derive(Error)*
-         - [docs](https://docs.rs/thiserror/)
-      - [typetag-impl](https://crates.io/crates/typetag-impl)  *Implementation detail of the typetag crate*
-      - [typetag](https://crates.io/crates/typetag)  *Serde serializable and deserializable trait objects*
    - [github.com/tokio-rs](https://github.com/tokio-rs)
       - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
          - [tokio-rs/tokio](https://github.com/tokio-rs/tokio)  *A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...*
-      - [tracing-appender](https://crates.io/crates/tracing-appender)  *Provides utilities for file appenders and making non-blocking writers.*
-      - [tracing-core](https://crates.io/crates/tracing-core)  *Core primitives for application-level tracing.*
-      - [tracing-futures](https://crates.io/crates/tracing-futures)  *Utilities for instrumenting `futures` with `tracing`.*
-      - [tracing-log](https://crates.io/crates/tracing-log)  *Provides compatibility between `tracing` and the `log` crate.*
-         - The two crates are also compatible: you can bridge `tracing` events to `log` consumers (and vice versa) using the `tracing-log` crate, so adopting `tracing` does not mean abandoning libraries that use `log`. [🔗](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)
-         - [tokio-rs/tracing](https://github.com/tokio-rs/tracing)
-      - [tracing-subscriber](https://crates.io/crates/tracing-subscriber)  *Utilities for implementing and composing `tracing` subscribers.*
-         - allows us to collect our emitted events and do something deliberate with them. [🔗](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)
-      - [tracing](https://crates.io/crates/tracing)  *Application-level tracing for Rust.
-         - is the core crate that provides some useful macros for emitting logs, and something called spans [🔗](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)
-         - Tokio.rs / Blog / [Diagnostics with Tracing](https://tokio.rs/blog/2019-08-tracing)
-         - [Decrusting the tracing crate](https://www.youtube.com/watch?v=21rtHinFA40) by [Jon Gjengset](https://www.youtube.com/@jonhoo)
-   - [github.com/rust-cli](https://github.com/rust-cli/)
-      - [env_filter](https://crates.io/crates/env_filter)  *Filter log events using environment variables*
-      - [env_logger](https://crates.io/crates/env_logger)  *A logging implementation for `log` which is configured via an environment variable.*
    - [backoff](https://crates.io/crates/backoff)  *Retry operations with exponential backoff policy.*
    - [chrono](https://crates.io/crates/chrono)  *Date and time library for Rust*
    - [http](https://crates.io/crates/http)  *A set of types for representing HTTP requests and responses.*
    - [jsonpath-rust](https://crates.io/crates/jsonpath-rust)  *The library provides the basic functionality to find the set of the data according to the filtering query.*
    - [jsonschema](https://crates.io/crates/jsonschema)  *JSON schema validaton library*
-   - [log4rs](https://crates.io/crates/log4rs)  *A highly configurable multi-output logging implementation for the `log` facade*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
+   - [rand](https://crates.io/crates/rand)  *Random number generators and other randomness functionality.*
    - [reqwest](https://crates.io/crates/reqwest)  *higher level HTTP client library*
    - [schemars](https://crates.io/crates/schemars)  *Generate JSON Schemas from Rust code*
    - [tokio-retry](https://crates.io/crates/tokio-retry)  *Extensible, asynchronous retry behaviours for futures/tokio*
+   - [uuid](https://crates.io/crates/uuid)  *A library to generate and parse UUIDs.*
 
 # Best practices
 
@@ -222,6 +197,13 @@
 - [Zero To Production In Rust](https://www.zero2prod.com/index.html) by *Luca Palmieri*
    - [Error Handling In Rust - A Deep Dive](https://www.lpalmieri.com/posts/error-handling-rust/)
 - [The recent cloudflare outage was caused in part by an `unwrap()` being called on an `Err` value.](https://blog.cloudflare.com/18-november-2025-outage/#memory-preallocation)
+- All Crates for keyword: ['error'](https://crates.io/keywords/error)
+   - [dtolnay](https://crates.io/users/dtolnay)  *[David Tolnay](https://github.com/dtolnay)*
+      - [anyhow](https://crates.io/crates/anyhow)  *Flexible concrete Error type built on std::error::Error*
+         - [docs](https://docs.rs/anyhow/)
+      - [thiserror-impl](https://crates.io/crates/thiserror-impl)  *Implementation detail of the `thiserror` crate*
+      - [thiserror](https://crates.io/crates/thiserror)  *derive(Error)*
+         - [docs](https://docs.rs/thiserror/)
 
 # Logging
 
@@ -230,6 +212,26 @@
    - [Structured Fields and Spans](https://www.carolinemorton.co.uk/blog/rust-tracing-structured-fields-and-spans/)  *How to use structured fields and spans in the Rust tracing crate to add context to your logs and understand the flow of execution in your code.*
    - [From Terminal to Grafana](https://www.carolinemorton.co.uk/blog/rust-tracing-grafana-loki/)  *How to ship structured logs from a Rust application to Grafana Loki and query them, with a complete local setup using Docker Compose.*
 - shuttle / [Logging in Rust (2025)](https://www.shuttle.dev/blog/2023/09/20/logging-in-rust)
+- All Crates for keyword: ['logging'](https://crates.io/keywords/logging), ['log'](https://crates.io/keywords/log)
+   - [github.com/rust-lang](https://github.com/rust-lang/)
+      - [log](https://crates.io/crates/log)  *A lightweight logging facade for Rust*
+   - [github.com/tokio-rs](https://github.com/tokio-rs)
+      - [tracing-appender](https://crates.io/crates/tracing-appender)  *Provides utilities for file appenders and making non-blocking writers.*
+      - [tracing-core](https://crates.io/crates/tracing-core)  *Core primitives for application-level tracing.*
+      - [tracing-futures](https://crates.io/crates/tracing-futures)  *Utilities for instrumenting `futures` with `tracing`.*
+      - [tracing-log](https://crates.io/crates/tracing-log)  *Provides compatibility between `tracing` and the `log` crate.*
+         - The two crates are also compatible: you can bridge `tracing` events to `log` consumers (and vice versa) using the `tracing-log` crate, so adopting `tracing` does not mean abandoning libraries that use `log`. [🔗](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)
+         - [tokio-rs/tracing](https://github.com/tokio-rs/tracing)
+      - [tracing-subscriber](https://crates.io/crates/tracing-subscriber)  *Utilities for implementing and composing `tracing` subscribers.*
+         - allows us to collect our emitted events and do something deliberate with them. [🔗](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)
+      - [tracing](https://crates.io/crates/tracing)  *Application-level tracing for Rust.
+         - is the core crate that provides some useful macros for emitting logs, and something called spans [🔗](https://www.carolinemorton.co.uk/blog/rust-tracing-logging-fundamentals/)
+         - Tokio.rs / Blog / [Diagnostics with Tracing](https://tokio.rs/blog/2019-08-tracing)
+         - [Decrusting the tracing crate](https://www.youtube.com/watch?v=21rtHinFA40) by [Jon Gjengset](https://www.youtube.com/@jonhoo)
+   - [github.com/rust-cli](https://github.com/rust-cli/)
+      - [env_filter](https://crates.io/crates/env_filter)  *Filter log events using environment variables*
+      - [env_logger](https://crates.io/crates/env_logger)  *A logging implementation for `log` which is configured via an environment variable.*
+   - [log4rs](https://crates.io/crates/log4rs)  *A highly configurable multi-output logging implementation for the `log` facade*
 
 # Design Patterns
 
@@ -241,6 +243,12 @@
 
 - [Caroline Morton](https://www.carolinemorton.co.uk/)
    - [Serde Rust: Data Serialisation for Data Scientists](https://www.carolinemorton.co.uk/blog/rust-serde-data-pipelines/)  *Practical Rust patterns for building validated data pipelines with Serde. Custom deserialisers, domain-constrained types, streaming CSV processing, and structured error handling for messy real-world data.*
+- All Crates for keyword: ['serde'](https://crates.io/keywords/serde), ['serialization'](https://crates.io/keywords/serialization)
+   - [dtolnay](https://crates.io/users/dtolnay)  *[David Tolnay](https://github.com/dtolnay)*
+      - [serde](https://crates.io/crates/serde)  *A generic serialization/deserialization framework*
+      - [serde_json](https://crates.io/crates/serde_json)  *A JSON serialization file format*
+      - [typetag-impl](https://crates.io/crates/typetag-impl)  *Implementation detail of the typetag crate*
+      - [typetag](https://crates.io/crates/typetag)  *Serde serializable and deserializable trait objects*
 
 # Functional
 
@@ -249,7 +257,7 @@
 - Хабр
    - [Функциональный Rust. Глава 0: Зачем нужно ФП?](https://habr.com/ru/articles/1018790/)
 
-# Monetization
+# 💰
 
 - [r/rustjobs](https://www.reddit.com/r/rustjobs/)
 
