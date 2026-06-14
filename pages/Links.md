@@ -4,11 +4,14 @@
    - [Rust Documentation](https://doc.rust-lang.org/)
       - [stable](https://doc.rust-lang.org/stable/)
          - “the book,” [The Rust Programming Language](https://doc.rust-lang.org/stable/book/index.html)
+            - [rust-lang/book](https://github.com/rust-lang/book)
             - [Язык программирования Rust](https://doc.rust-lang.ru/stable/book/)
          - [Rust By Example](https://doc.rust-lang.org/stable/rust-by-example/)
             - [Rust на примерах](https://doc.rust-lang.ru/stable/rust-by-example/)
             - [Meta](https://doc.rust-lang.org/rust-by-example/meta.html)
                - [Documentation](https://doc.rust-lang.org/rust-by-example/meta/doc.html)
+         - Rust’s standard library has [extensive API documentation](https://doc.rust-lang.org/stable/std/index.html)
+            - [rust-lang/rust/library/std/](https://github.com/rust-lang/rust/tree/main/library/std)
       - [beta](https://doc.rust-lang.org/beta/)
          - [The Unstable Book](https://doc.rust-lang.org/beta/unstable-book/index.html)  *has documentation for unstable features.*
             - [instrument_xray](https://doc.rust-lang.org/beta/unstable-book/compiler-flags/instrument-xray.html)
@@ -64,6 +67,7 @@
    - [How to learn Rust](https://exercism.org/docs/tracks/rust/learning)
    - [crates](https://github.com/exercism/rust-test-runner/blob/main/local-registry/Cargo.toml)
 - [How to to_string in Rust](https://loige.co/how-to-to-string-in-rust/) by *Luciano Mammino*
+- Medium / [Why Rust Docs Are the Gold Standard — And Every Language Should Copy Them](https://medium.com/@syntaxSavage/why-rust-docs-are-the-gold-standard-and-every-language-should-copy-them-4ec8f1edc14b)
 
 # Crates
 
