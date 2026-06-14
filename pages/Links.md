@@ -7,6 +7,8 @@
             - [Язык программирования Rust](https://doc.rust-lang.ru/stable/book/)
          - [Rust By Example](https://doc.rust-lang.org/stable/rust-by-example/)
             - [Rust на примерах](https://doc.rust-lang.ru/stable/rust-by-example/)
+            - [Meta](https://doc.rust-lang.org/rust-by-example/meta.html)
+               - [Documentation](https://doc.rust-lang.org/rust-by-example/meta/doc.html)
       - [beta](https://doc.rust-lang.org/beta/)
          - [The Unstable Book](https://doc.rust-lang.org/beta/unstable-book/index.html)  *has documentation for unstable features.*
             - [instrument_xray](https://doc.rust-lang.org/beta/unstable-book/compiler-flags/instrument-xray.html)
@@ -174,11 +176,19 @@
 
 - LogRocket
    - [Debugging Rust apps with GDB](https://blog.logrocket.com/debugging-rust-apps-with-gdb/)
+- crates.io / [Development tools](https://crates.io/categories/development-tools)::[Debugging](https://crates.io/categories/development-tools::debugging)
 
 # GUI
 
+## egui
+
+- [egui](https://www.egui.rs/)
+   - [emilk/egui](https://github.com/emilk/egui)  *an easy-to-use immediate mode GUI in Rust that runs on both web and native*
 - LogRocket
    - [Building cross-platform GUI apps in Rust using egui](https://blog.logrocket.com/building-cross-platform-gui-apps-rust-using-egui/)
+- [egui.info](https://egui.info/)  *Unofficial notes about the excellent egui library*
+   - [appcove/egui.info](https://github.com/appcove/egui.info)
+- r/rust / [What am I missing in EGUI?](https://www.reddit.com/r/rust/comments/1bw52qz/what_am_i_missing_in_egui/)
 
 # Error Handling
 
@@ -232,6 +242,16 @@
       - [env_filter](https://crates.io/crates/env_filter)  *Filter log events using environment variables*
       - [env_logger](https://crates.io/crates/env_logger)  *A logging implementation for `log` which is configured via an environment variable.*
    - [log4rs](https://crates.io/crates/log4rs)  *A highly configurable multi-output logging implementation for the `log` facade*
+
+# Test
+
+- [Comprehensive Rust 🦀](https://google.github.io/comprehensive-rust/) 
+   - Android
+      - [Testing in Android](https://google.github.io/comprehensive-rust/android/testing.html)
+         - [Mocking](https://google.github.io/comprehensive-rust/android/testing/mocking.html)
+- crates.io / [Development tools](https://crates.io/categories/development-tools)::[Testing](https://crates.io/categories/development-tools::testing)
+   - [mockall](https://crates.io/crates/mockall)  *A powerful mock object library for Rust.*
+   - [mockall_derive](https://crates.io/crates/mockall_derive)  *Procedural macros for Mockall*
 
 # Design Patterns
 
