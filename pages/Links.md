@@ -33,7 +33,9 @@
 - [A Gentle Introduction to Rust](https://stevedonovan.github.io/rust-gentle-intro/)
 - [Tproger / Rust](https://tproger.ru/tag/rust/)
 - [Docs.rs](https://docs.rs/)
-- [freeCodeCamp.org](https://www.youtube.com/@freecodecamp) / [Learn Rust Programming - Complete Course](https://www.youtube.com/watch?v=BpPEoZW5IiY)
+- [freeCodeCamp.org](https://www.youtube.com/@freecodecamp)
+   - [Learn Rust Programming - Complete Course](https://www.youtube.com/watch?v=BpPEoZW5IiY)
+   - [How to Run Rust on Jupyter Notebooks](https://www.freecodecamp.org/news/how-to-run-rust-on-jupyter-notebooks/)
 - Medium / [We have polymorphism at home 🦀!](https://medium.com/@alighahremani1377/we-have-polymorphism-at-home-d9f21f5565bf) by *Ali ghahremani*
 - DEV Community / [Understanding Lifetimes with Real-World Analogy](https://dev.to/sgchris/understanding-lifetimes-with-real-world-analogy-3n3k)
 - [Context-Generic Programming](https://contextgeneric.dev/)
