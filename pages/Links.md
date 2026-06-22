@@ -81,11 +81,16 @@
       - [tokio](https://crates.io/crates/tokio)  *An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.*
          - [tokio-rs/tokio](https://github.com/tokio-rs/tokio)  *A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...*
    - [backoff](https://crates.io/crates/backoff)  *Retry operations with exponential backoff policy.*
+   - [bytes](https://crates.io/crates/bytes)  *Types and traits for working with bytes*
    - [chrono](https://crates.io/crates/chrono)  *Date and time library for Rust*
+   - [chrono-tz](https://crates.io/crates/chrono-tz)  *TimeZone implementations for chrono from the IANA database*
+   - [hex](https://crates.io/crates/hex)  *Encoding and decoding data into/from hexadecimal representation.*
    - [http](https://crates.io/crates/http)  *A set of types for representing HTTP requests and responses.*
    - [jsonpath-rust](https://crates.io/crates/jsonpath-rust)  *The library provides the basic functionality to find the set of the data according to the filtering query.*
    - [jsonschema](https://crates.io/crates/jsonschema)  *JSON schema validaton library*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
+   - [prost](https://crates.io/crates/prost)  *A Protocol Buffers implementation for the Rust Language.*
+   - [prost-build](https://crates.io/crates/prost-build)  *Generate Prost annotated Rust types from Protocol Buffers files.*
    - [rand](https://crates.io/crates/rand)  *Random number generators and other randomness functionality.*
    - [reqwest](https://crates.io/crates/reqwest)  *higher level HTTP client library*
    - [schemars](https://crates.io/crates/schemars)  *Generate JSON Schemas from Rust code*
