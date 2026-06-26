@@ -20,6 +20,9 @@
       - [Announcing Rust 1.87.0 and ten years of Rust!](https://blog.rust-lang.org/2025/05/15/Rust-1.87.0/)
          - Хабр / [Rust 1.87.0: 10 лет Rust, анонимные каналы, безопасный вызов встроенных интринсиков](https://habr.com/ru/articles/910204/)
 - [`no_std` projects](https://web.archive.org/web/20170413064023/https://doc.rust-lang.org/book/no-stdlib.html)  *20170413064023*
+- YouTube / [@RustVideos](https://www.youtube.com/@RustVideos)
+   - [RustConf 2022](https://www.youtube.com/playlist?list=PL85XCvVPmGQhXeH3QiYct6eMLH1un1dcu)
+      - [Bootstrapping: The once and future compiler](https://www.youtube.com/watch?v=oUIjG-y4zaA) by *Jynn Nelson*
 
 # Curriculum, roadmaps
 
@@ -76,6 +79,20 @@
 - [Dioxus](https://dioxuslabs.com/)  *is the Rust framework for building fullstack web, desktop, and mobile apps.*
 - r/rust / [Dioxus vs Leptos](https://www.reddit.com/r/rust/comments/1ex1g0n/dioxus_vs_leptos/)
 
+# Language
+
+- [lalrpop/lalrpop](https://github.com/lalrpop/lalrpop)  *LR(1) parser generator for Rust*
+- [https://github.com/softdevteam/grmtools](softdevteam/grmtools)  *Rust grammar tool libraries and binaries*
+   - [how to use this library](https://softdevteam.github.io/grmtools/master/book/)
+- Cloudflare / [Building fast interpreters in Rust](https://blog.cloudflare.com/building-fast-interpreters-in-rust/)
+- [rust-analyzer/rust-analyzer.github.io](https://github.com/rust-analyzer/rust-analyzer.github.io)
+   - [rust-analyzer.github.io](https://rust-analyzer.github.io/)
+      - [Explaining rust-analyzer](https://www.youtube.com/playlist?list=PLhb66M_x9UmrqXhQuIpWC5VgTdrGxMx3y) by *Aleksey Kladov*
+- r/rust / [Where would i start making a compiler in rust?](https://www.reddit.com/r/rust/comments/q0ttgx/where_would_i_start_making_a_compiler_in_rust/)
+- [Kixiron/rust-langdev](https://github.com/Kixiron/rust-langdev)  *Language development libraries for Rust*
+   - [Guides & Resources](https://github.com/Kixiron/rust-langdev#guides--resources)
+- [A series about making a programming language called Eldiro using the Rust programming language.](https://lunacookies.github.io/lang/)
+
 # Crates
 
 - [crates.io](https://crates.io/)
@@ -89,10 +106,13 @@
    - [bytes](https://crates.io/crates/bytes)  *Types and traits for working with bytes*
    - [chrono](https://crates.io/crates/chrono)  *Date and time library for Rust*
    - [chrono-tz](https://crates.io/crates/chrono-tz)  *TimeZone implementations for chrono from the IANA database*
+   - [combine](https://crates.io/crates/combine)  *Fast parser combinators on arbitrary streams with zero-copy support.*
    - [hex](https://crates.io/crates/hex)  *Encoding and decoding data into/from hexadecimal representation.*
    - [http](https://crates.io/crates/http)  *A set of types for representing HTTP requests and responses.*
    - [jsonpath-rust](https://crates.io/crates/jsonpath-rust)  *The library provides the basic functionality to find the set of the data according to the filtering query.*
    - [jsonschema](https://crates.io/crates/jsonschema)  *JSON schema validaton library*
+   - [logos](https://crates.io/crates/logos)  *Create ridiculously fast Lexers*
+   - [nom](https://crates.io/crates/nom)  *A byte-oriented, zero-copy, parser combinators library*
    - [quick-xml](https://crates.io/crates/quick-xml)  *High performance xml reader and writer*
    - [prost](https://crates.io/crates/prost)  *A Protocol Buffers implementation for the Rust Language.*
    - [prost-build](https://crates.io/crates/prost-build)  *Generate Prost annotated Rust types from Protocol Buffers files.*
