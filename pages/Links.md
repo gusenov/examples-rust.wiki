@@ -77,7 +77,9 @@
 - [Sycamore](https://sycamore.dev/)  *is a next gen Rust web UI library powered by fine-grained reactivity.*
 - [Yew](https://yew.rs/)  *A framework for creating reliable and efficient web applications.*
 - [Dioxus](https://dioxuslabs.com/)  *is the Rust framework for building fullstack web, desktop, and mobile apps.*
-- r/rust / [Dioxus vs Leptos](https://www.reddit.com/r/rust/comments/1ex1g0n/dioxus_vs_leptos/)
+- r/rust
+   - [Dioxus vs Leptos](https://www.reddit.com/r/rust/comments/1ex1g0n/dioxus_vs_leptos/)
+   - [All 48 Rust keywords in under 300 characters](https://www.reddit.com/r/rust/comments/1ns8mxg/all_48_rust_keywords_in_under_300_characters/)
 
 # Language
 
