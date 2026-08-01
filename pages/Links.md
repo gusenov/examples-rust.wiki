@@ -48,6 +48,7 @@
    - [Что происходит после fn main() в Rust?](https://habr.com/ru/companies/beget/articles/972248/)
    - [Нестандартные фичи Rust, которые вы полюбите](https://habr.com/ru/companies/beget/articles/995022/)
    - [Rust прячет инструменты там, где вы их не ищете](https://habr.com/ru/companies/beget/articles/1009984/)
+   - [Как понять, что делает Rust-компилятор: визуализация AST, MIR и LLVM IR](https://habr.com/ru/companies/falcontech/articles/1059550/)
 - Medium / [The Secret Architecture Behind Rust’s Ultra-Fast Binaries — A Deep Linker Journey](https://medium.com/@theopinionatedev/the-secret-architecture-behind-rusts-ultra-fast-binaries-a-deep-linker-journey-7664b1c7d3a8)
 - SecurityLab.ru / [Даже создателю Rust кажется, что Rust слишком сложный. Встречайте Rue](https://www.securitylab.ru/news/567746.php)
 - YouTube
