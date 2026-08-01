@@ -81,6 +81,7 @@
 - r/rust
    - [Dioxus vs Leptos](https://www.reddit.com/r/rust/comments/1ex1g0n/dioxus_vs_leptos/)
    - [All 48 Rust keywords in under 300 characters](https://www.reddit.com/r/rust/comments/1ns8mxg/all_48_rust_keywords_in_under_300_characters/)
+- InfoQ.com / [The Rust High Performance Talk You Did Not Expect](https://www.infoq.com/presentations/rust-tps-service/)
 
 # Language
 
