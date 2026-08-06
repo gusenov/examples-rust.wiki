@@ -83,6 +83,11 @@
    - [All 48 Rust keywords in under 300 characters](https://www.reddit.com/r/rust/comments/1ns8mxg/all_48_rust_keywords_in_under_300_characters/)
 - InfoQ.com / [The Rust High Performance Talk You Did Not Expect](https://www.infoq.com/presentations/rust-tps-service/)
 
+# Project Structure
+
+- [Rust Project Primer](https://rustprojectprimer.com/)
+   - [GitLab](https://gitlab.com/rust-project-primer/book)
+
 # Language
 
 - [lalrpop/lalrpop](https://github.com/lalrpop/lalrpop)  *LR(1) parser generator for Rust*
